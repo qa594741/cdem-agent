@@ -1,0 +1,281 @@
+[
+ {
+  "type": "function",
+  "name": "search_api",
+  "description": "按功能描述模糊搜索 CDEM 接口函数，返回候选函数名和一句话说明。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_api",
+  "description": "查询接口的完整定义：CDEM473 真实签名 + 手册说明。脚本里用到的每个 CDEM 函数都必须先用它查过。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "如 [\"blkdyn.FixV\", \"dyna.Solve\"]，一次最多 8 个"
+    }
+   },
+   "required": [
+    "names"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_global_var",
+  "description": "查询 dyna.Set 使用的全局变量。知道名字用 names 精确查（如 Large_Displace、If_Virtural_Mass、Time_Step）；不知道名字用 query 写中文用途搜（如“保存结果文件”“接触更新”），不要猜名字。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_fields",
+  "description": "查询对象字段关键词表：GetElemValue、GetNodeValue、SetElemValue 等函数里 msValueName 能填什么、每个字段有几个分量。table 填“单元”“节点”“半弹簧”“颗粒”“杆件”等。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "table": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "table"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_monitor_names",
+  "description": "查询 dyna.Monitor 的监测类型（block、spring、bar、gvalue 等）和每类可用的监测量名，如 gvalue 下的 gv_spring_crack_ratio。不填 type 列出所有类型。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "search_cases",
+  "description": "按工况描述搜索相似的 CDEM 案例，返回案例编号和摘要。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_case",
+  "description": "读取一个案例的完整脚本，只作组织方式参考。case_id 填 search_cases 返回的编号，完整编号或 014 这样的短编号都行。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "case_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "case_id"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "list_files",
+  "description": "列出当前工作目录里的文件（用户提供的网格等）。",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_file",
+  "description": "读取工作目录里的文件。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "submit_plan",
+  "description": "写脚本之前提交建模计划。每项写清做法，不涉及的写“无”并说明原因。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "task_summary": {
+     "type": "string"
+    },
+    "modules": {
+     "type": "string"
+    },
+    "geometry_mesh": {
+     "type": "string"
+    },
+    "materials": {
+     "type": "string"
+    },
+    "interfaces": {
+     "type": "string"
+    },
+    "initial_conditions": {
+     "type": "string"
+    },
+    "boundaries_loads": {
+     "type": "string"
+    },
+    "sources": {
+     "type": "string"
+    },
+    "damping_monitor": {
+     "type": "string"
+    },
+    "solve": {
+     "type": "string"
+    },
+    "outputs": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "modules",
+    "geometry_mesh",
+    "materials",
+    "boundaries_loads",
+    "solve"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "write_file",
+  "description": "把脚本或其他文本写入工作目录（覆盖同名文件）。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "content"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "run_script",
+  "description": "在 CDEM473 里试跑脚本。求解步数/时长会被自动压缩（小网格 1000 步，大网格跑约 30 秒、至少 50 步），只检查能否跑通，不用自己改步数。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "finish",
+  "description": "任务完成时调用，给出给用户的最终答复。交付脚本时 script 填文件名，程序会检查是否试跑通过、函数是否都核对过。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "answer": {
+     "type": "string"
+    },
+    "script": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "answer"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "list_docs",
+  "description": "列出 CDEM 技能文档（相对路径）。folder 可选，只列某个目录下的。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "folder": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_doc",
+  "description": "读取一份 CDEM 技能文档，path 用 list_docs 返回的相对路径。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ }
+]

@@ -1,0 +1,508 @@
+[
+ {
+  "type": "function",
+  "name": "search_api",
+  "description": "按功能描述模糊搜索 CDEM 接口函数，返回候选函数名和一句话说明。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_api",
+  "description": "查询接口的完整定义：CDEM473 真实签名 + 手册说明。脚本里用到的每个 CDEM 函数都必须先用它查过。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "如 [\"blkdyn.FixV\", \"dyna.Solve\"]，一次最多 8 个"
+    }
+   },
+   "required": [
+    "names"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_global_var",
+  "description": "查询 dyna.Set 使用的全局变量。知道名字用 names 精确查（如 Large_Displace、If_Virtural_Mass、Time_Step）；不知道名字用 query 写中文用途搜（如“保存结果文件”“接触更新”），不要猜名字。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_fields",
+  "description": "查询对象字段关键词表：GetElemValue、GetNodeValue、SetElemValue 等函数里 msValueName 能填什么、每个字段有几个分量。table 填“单元”“节点”“半弹簧”“颗粒”“杆件”等。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "table": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "table"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_monitor_names",
+  "description": "查询 dyna.Monitor 的监测类型（block、spring、bar、gvalue 等）和每类可用的监测量名，如 gvalue 下的 gv_spring_crack_ratio。不填 type 列出所有类型。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "search_cases",
+  "description": "按工况描述搜索相似的 CDEM 案例，返回案例编号和摘要。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "get_case",
+  "description": "读取一个案例的完整脚本，只作组织方式参考。case_id 填 search_cases 返回的编号，完整编号或 014 这样的短编号都行。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "case_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "case_id"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "list_files",
+  "description": "列出当前工作目录里的文件（用户提供的网格等）。",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_file",
+  "description": "读取工作目录里的文件。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "submit_plan",
+  "description": "写脚本之前提交建模计划。每项写清做法，不涉及的写“无”并说明原因。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "task_summary": {
+     "type": "string"
+    },
+    "modules": {
+     "type": "string"
+    },
+    "geometry_mesh": {
+     "type": "string"
+    },
+    "materials": {
+     "type": "string"
+    },
+    "interfaces": {
+     "type": "string"
+    },
+    "initial_conditions": {
+     "type": "string"
+    },
+    "boundaries_loads": {
+     "type": "string"
+    },
+    "sources": {
+     "type": "string"
+    },
+    "damping_monitor": {
+     "type": "string"
+    },
+    "solve": {
+     "type": "string"
+    },
+    "outputs": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "modules",
+    "geometry_mesh",
+    "materials",
+    "boundaries_loads",
+    "solve"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "write_file",
+  "description": "把脚本或其他文本写入工作目录（覆盖同名文件）。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "content"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "edit_file",
+  "description": "局部修改工作目录里的文件：把 old 换成 new。old 必须和原文逐字一致，并且在文件里只出现一次（不够唯一就多带几行上下文）。改 .py 时会对改后的全文做写入前检查，不通过就不改。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "old": {
+     "type": "string"
+    },
+    "new": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "old",
+    "new"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "calc_python",
+  "description": "跑一小段 Python 算东西（换算单位、估算时步、读结果文件做统计等），限时 60 秒，返回打印输出。不能导入 cdem、不能求解；不能删文件、启动进程或联网。要看结果就用 print。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "code"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "run_script",
+  "description": "在 CDEM473 里试跑脚本。求解步数/时长会被自动压缩（小网格 1000 步，大网格跑约 30 秒、至少 50 步），只检查能否跑通，不用自己改步数。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "finish",
+  "description": "任务完成时调用，给出给用户的最终答复。交付脚本时 script 填文件名，程序会检查是否试跑通过、函数是否都核对过；交付 CDEM 脚本时 assumptions 必须列出你自己假设的参数（名称、取值、理由），用户全给了就写“无”。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "answer": {
+     "type": "string"
+    },
+    "script": {
+     "type": "string"
+    },
+    "assumptions": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "answer"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "browse_api",
+  "description": "按目录浏览 CDEM API 手册：不填参数列出全部模块；填 module（如 blkdyn、dyna、bar、igeo）列出该模块的功能分类；再填 category（分类名里的词，如“边界”“接触面模型”）列出该分类下全部函数和一句话用途。不知道函数名时用它，知道了再用 get_api 查签名。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "module": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "workflow_step",
+  "description": "查 13 个工作步中某一步的常用函数、用途和对应的 API 文档。step 填两位步号（01～13）。函数参数仍要用 get_api 查。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "step": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "step"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "browse_docs",
+  "description": "浏览资料库目录（技能文档、方法说明、报错处理、案例库等）：不填参数列出所有资料库；填 library 看该库的分类和文档；再填 folder 进入分类；填 query 按关键词找文档，填 tag 按标签筛选。返回文档路径、标题和一句话摘要。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "library": {
+     "type": "string"
+    },
+    "folder": {
+     "type": "string"
+    },
+    "query": {
+     "type": "string"
+    },
+    "tag": {
+     "type": "string"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "open_doc",
+  "description": "打开资料库里的一篇文档。path 用 browse_docs 返回的完整路径（库名/相对路径）；文档很长时用 start 继续往下读。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "start": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "list_results",
+  "description": "列出任务目录里的求解结果：有哪些结果目录（Result/、试跑的 _trial/run_NN/Result/），每个目录里有哪些监测文件和哪些步号的 vtk 结果。注意：试跑结果是程序缩短求解后的，只能看趋势和是否正常，不代表完整计算的结果。",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_monitor",
+  "description": "读监测文件，返回每个监测量的位置、初值、终值、最小最大值及出现时间。file 填 MonitorInfo.dat（默认）、MonitorRegionInfo.dat 或 UnbalRatio.dat；columns 只看其中几列（序号从 1 起）；rows 填数字时再均匀抽这么多行原始数据。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "rows": {
+     "type": "integer"
+    },
+    "where": {
+     "type": "string",
+     "description": "结果目录（任务目录里的相对路径，如 Result、_trial/run_02）。不填用最新的一个"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "read_field",
+  "description": "读某一步 vtk 结果里的场量：不填 names 时列出节点数、单元数、模型范围和可读的量；填 names（如 [\"Displacement\", \"Stress\", \"State\"]）返回各量（矢量的大小和分量、张量的分量）的最小值、最大值及所在位置和平均值。step 不填取最后一步；kind 是 blkdyn（块体，默认）或 bar（杆件）等；comp 只看一个分量（x、y、mag、xx、yy、xy…）。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "step": {
+     "type": "integer"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "names": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "comp": {
+     "type": "string"
+    },
+    "where": {
+     "type": "string",
+     "description": "结果目录（任务目录里的相对路径，如 Result、_trial/run_02）。不填用最新的一个"
+    }
+   },
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "plot_result",
+  "description": "画图并存到任务目录的 figures/，界面会把图展示给用户。what：monitor（监测曲线，columns 选列，x 填 time 或 step）、unbalance（不平衡率曲线）、field（二维云图，需要 name，如 Stress、Displacement、State，可选 comp、step、kind、deform 变形放大倍数）。三维结果画不了云图。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "what": {
+     "type": "string"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "x": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "comp": {
+     "type": "string"
+    },
+    "step": {
+     "type": "integer"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "deform": {
+     "type": "number"
+    },
+    "file": {
+     "type": "string"
+    },
+    "where": {
+     "type": "string",
+     "description": "结果目录（任务目录里的相对路径，如 Result、_trial/run_02）。不填用最新的一个"
+    }
+   },
+   "required": [
+    "what"
+   ]
+  }
+ },
+ {
+  "type": "function",
+  "name": "report_template",
+  "description": "要写计算报告时调用：返回报告模板，以及程序已知的事实（建模计划、脚本名、已画的图、结果目录）。按模板把各节写完整，用 write_file 存成 .md 文件；数值以 read_monitor / read_field 读到的为准，不要编造。",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  }
+ },
+ {
+  "type": "function",
+  "name": "check_results",
+  "description": "对结果做确定性的合理性检查：监测值和场量有没有 NaN/Inf 或大到发散、监测量是否全程为 0、最大位移相对模型尺寸是否过大、不平衡率终值。只是初筛，结论要结合工况判断。",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "where": {
+     "type": "string",
+     "description": "结果目录（任务目录里的相对路径，如 Result、_trial/run_02）。不填用最新的一个"
+    }
+   },
+   "required": []
+  }
+ }
+]

@@ -1,0 +1,409 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDEM Agent 架构图解</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 布局：单栏技术说明书，顶部目录条；颜色按"层"编码：入口=琥珀、核心=蓝、工具=绿、外部=灰、程序关口=红 */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1d2330; --muted:#5b6476; --line:#dde1e8;
+  --accent:#2457a6; --entry:#a8650f; --core:#2457a6; --tool:#2f7d4f; --ext:#6b7280; --gate:#b4372f;
+  --entry-bg:#fbf1e2; --core-bg:#e8eef9; --tool-bg:#e6f3ea; --ext-bg:#eef0f3; --gate-bg:#f9e6e4;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-head:"Noto Serif SC","Songti SC","SimSun",serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --paper:#1a1f28; --fg:#e3e7ee; --muted:#9aa3b4; --line:#2c3340;
+  --accent:#7fa6e8; --entry:#e0a352; --core:#7fa6e8; --tool:#6fc08f; --ext:#a3abb8; --gate:#ec8a80;
+  --entry-bg:#2c2416; --core-bg:#1b2639; --tool-bg:#17291f; --ext-bg:#232832; --gate-bg:#33201e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --paper:#1a1f28; --fg:#e3e7ee; --muted:#9aa3b4; --line:#2c3340;
+  --accent:#7fa6e8; --entry:#e0a352; --core:#7fa6e8; --tool:#6fc08f; --ext:#a3abb8; --gate:#ec8a80;
+  --entry-bg:#2c2416; --core-bg:#1b2639; --tool-bg:#17291f; --ext-bg:#232832; --gate-bg:#33201e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.9rem} h2{font-size:1.4rem;padding-bottom:6px;border-bottom:2px solid var(--line)} h3{font-size:1.08rem}
+p{margin:0;max-width:72ch} .muted{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--ext-bg);padding:1px 5px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem}
+nav.toc a{color:var(--accent);text-decoration:none} nav.toc a:hover,nav.toc a:focus-visible{text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.c-entry{color:var(--entry);background:var(--entry-bg)} .c-core{color:var(--core);background:var(--core-bg)}
+.c-tool{color:var(--tool);background:var(--tool-bg)} .c-ext{color:var(--ext);background:var(--ext-bg)} .c-gate{color:var(--gate);background:var(--gate-bg)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.note{border-left:3px solid var(--accent);background:var(--core-bg);padding:10px 14px;border-radius:0 6px 6px 0}
+pre.tree{margin:0;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.65;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.tree .e{color:var(--entry);font-weight:500} .tree .k{color:var(--core);font-weight:500} .tree .t{color:var(--tool);font-weight:500}
+.tree .x{color:var(--ext)} .tree .g{color:var(--gate);font-weight:500} .tree .d{color:var(--muted)}
+.diagram{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px}
+pre.mermaid{margin:0;background:transparent;font-family:var(--f-body)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid .box h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:3px}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--ext-bg);font-weight:500;white-space:nowrap}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:.75rem;padding:0 6px;border-radius:4px;margin-left:4px;white-space:nowrap}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <h1>CDEM Agent 架构图解</h1>
+  <p class="muted">对应代码：<code>D:\File\CDEM\agent\cdem_agent\</code>，截至 2026-12-06（阶段 A、B、D、F 的代码已写）。所有数字都是当前初稿值，见第 7 节。</p>
+  <nav class="toc" aria-label="目录">
+    <a href="#layers">1 分层</a><a href="#tree">2 文件结构树</a><a href="#calls">3 文件调用关系</a>
+    <a href="#loop">4 一次任务怎么跑</a><a href="#toolcall">5 一次工具调用的关卡</a><a href="#details">6 各环节细节</a>
+    <a href="#profiles">7 配置档与初稿数值</a>
+  </nav>
+  <div class="legend">
+    <span class="chip c-entry">入口：人从哪里启动</span><span class="chip c-core">核心：循环、规则、状态</span>
+    <span class="chip c-tool">工具：模型能调用的动作</span><span class="chip c-ext">外部：模型接口、求解器、资料</span>
+    <span class="chip c-gate">程序关口：模型绕不过</span>
+  </div>
+</header>
+<section id="layers">
+  <h2>1 分层：谁管什么</h2>
+  <p>整个 Agent 只有一个"大脑"（大模型），其余都是程序。程序做三件事：给模型递工具、记账、在关键处拦住模型。模型说了算的只有"下一步调用哪个工具、写什么内容"。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TB
+  U["用户<br/>命令行 chat / 批量测试 / 以后的 CDEM Studio"]:::entry
+  subgraph CORE["核心（cdem_agent 包）"]
+    L["核心循环 agent.py<br/>调模型 → 执行工具 → 回传结果"]:::core
+    M["中间件 middleware.py<br/>挂在循环上的检查和提醒"]:::gate
+    S["会话账本 session.py<br/>计划、试跑次数、谁写了哪个文件……"]:::core
+    P["配置档 profiles.py<br/>用哪个模型、哪些提示、哪些工具、哪些中间件"]:::core
+  end
+  T["工具 tools/<br/>查 API、写文件、试跑、读结果、提问……"]:::tool
+  X1["大模型接口 llm.py<br/>qwen4-max / gpt-6.1-sol"]:::ext
+  X2["CDEM473 求解器<br/>runner.py 起子进程"]:::ext
+  X3["知识：API 签名、手册、技能文档、案例库、资料库"]:::ext
+  E["测试层 evals/（不属于产品）<br/>题库、判分、批量跑、离线测试"]:::ext
+  U --> L
+  P --> L
+  L <--> X1
+  L --> M --> T
+  T --> S
+  T --> X2
+  T --> X3
+  E -. 调用 .-> L
+  classDef entry fill:#fbf1e2,stroke:#a8650f,color:#5a3608
+  classDef core fill:#e8eef9,stroke:#2457a6,color:#14305e
+  classDef tool fill:#e6f3ea,stroke:#2f7d4f,color:#174429
+  classDef ext fill:#eef0f3,stroke:#6b7280,color:#2b3040
+  classDef gate fill:#f9e6e4,stroke:#b4372f,color:#5e1712
+  </pre></div>
+  <div class="note">规定：<code>cdem_agent</code> 不能引用 <code>evals</code>（离线测试会检查）。产品和测试分开，测试改判分不会影响产品。</div>
+</section>
+
+<section id="tree">
+  <h2>2 文件结构树</h2>
+  <p>颜色和上面的分层一致。灰色小字是一句话作用，括号里是哪个阶段加的。</p>
+<pre class="tree">agent\
+├─ <span class="k">cdem_agent\</span>                     <span class="d">产品核心包</span>
+│  ├─ <span class="e">__main__.py</span>                 <span class="d">单次任务入口：python -m cdem_agent --profile qwen --task 题面 --workdir 目录 [--resume]</span>
+│  ├─ <span class="e">chat.py</span>                     <span class="d">命令行多轮对话入口；Agent 提问时列编号选项（D）</span>
+│  ├─ <span class="k">agent.py</span>                    <span class="d">核心循环 run()；工具调用 call_tool()；Context（本次任务的上下文）</span>
+│  ├─ <span class="k">profiles.py</span>                 <span class="d">配置档：qwen / gpt / qwen_chat / gpt_chat / qwen_proto，及限额 Limits</span>
+│  ├─ <span class="g">middleware.py</span>               <span class="d">12 个中间件（关口、提醒、上下文管理、权限、交还……）</span>
+│  ├─ <span class="k">session.py</span>                  <span class="d">会话账本；每轮存 session_state.json；试跑隔离目录；脚本版本</span>
+│  ├─ <span class="g">checks.py</span>                   <span class="d">交付前检查：函数都核对过没有、硬规则（如切交界面后要 UpdateIFaceMesh）</span>
+│  ├─ <span class="g">precheck.py</span>                 <span class="d">写入前检查：语法、函数名是否存在、参数个数（B）</span>
+│  ├─ <span class="g">permissions.py / .json</span>      <span class="d">权限：允许 / 询问 / 拒绝 规则表（D）</span>
+│  ├─ <span class="k">context.py</span>                  <span class="d">上下文管理：大结果存文件、旧结果截短、85% 时总结压缩（B）</span>
+│  ├─ <span class="x">llm.py</span>                      <span class="d">大模型接口（Responses API），重试；MODELS 里登记模型</span>
+│  ├─ <span class="x">runner.py</span>                   <span class="d">起 CDEM473 子进程试跑、判定成败；不把密钥传给脚本</span>
+│  ├─ <span class="x">run_wrapper.py</span>              <span class="d">试跑时把求解压短（小网格 1000 步；大网格约 30 秒、至少 50 步）</span>
+│  ├─ <span class="x">knowledge.py</span>                <span class="d">真实函数签名、API 手册、全局变量、字段表、监测量、案例库</span>
+│  ├─ <span class="x">catalog.py</span>                  <span class="d">API 手册目录（模块 → 分类 → 函数），给 browse_api 用（B）</span>
+│  ├─ <span class="x">libraries.py</span>                <span class="d">资料库（库 → 分类 → 文档），给 browse_docs / open_doc 用（B）</span>
+│  ├─ <span class="x">skilldocs.py</span>                <span class="d">读技能文档</span>
+│  ├─ <span class="x">results.py</span>                  <span class="d">读结果文件、画图、合理性检查（F）</span>
+│  ├─ <span class="x">api_signatures.json</span>         <span class="d">从 CDEM473 导出的真实签名</span>
+│  ├─ <span class="k">prompts\</span>                    <span class="d">系统提示片段，按配置档拼接</span>
+│  │   role · python_rules · steps_brief · workflow_v2 · results(F) · interact(D) · compact(压缩模板) · 旧实验用的 steps13/workflow/doc_hint
+│  ├─ <span class="x">templates\report.md</span>         <span class="d">报告模板（F）</span>
+│  └─ <span class="t">tools\</span>                      <span class="d">工具，导入顺序 = 给模型看的顺序</span>
+│     ├─ registry.py             <span class="d">@tool 注册表：名字、说明、参数、风险等级、在哪些配置档可用</span>
+│     ├─ query.py                <span class="d">search_api · get_api · get_global_var · get_fields · get_monitor_names · search_cases · get_case</span>
+│     ├─ workfile.py             <span class="d">list_files · read_file · submit_plan · write_file · run_script · finish</span>
+│     ├─ browse.py               <span class="d">browse_api · workflow_step · browse_docs · open_doc（B）</span>
+│     ├─ interact.py             <span class="d">ask_user（只在对话版开放，D）</span>
+│     ├─ result_tools.py         <span class="d">list_results · read_monitor · read_field · plot_result · report_template · check_results（F）</span>
+│     └─ docs.py                 <span class="d">list_docs · read_doc（只给技能对比实验用）</span>
+├─ <span class="x">evals\</span>                          <span class="d">测试层</span>
+│  ├─ bank.py · groups.py · batch.py   <span class="d">题库与判分 · 技能对比 5 组 · 批量跑题</span>
+│  ├─ tests\test_offline.py      <span class="d">离线测试 35 个（不调模型、不跑求解器）</span>
+│  ├─ snapshots\                 <span class="d">系统提示和工具列表快照（golden_proto 固定不变；current 有意改动后更新）</span>
+│  └─ runs\                      <span class="d">冒烟测试结果（smokeB、smokeD、smokeF）</span>
+├─ cdem技能\                      <span class="d">技能文档（资料库 cdem-skill 的来源）</span>
+├─ 题库\                          <span class="d">10 道题 + 参考脚本</span>
+└─ proto\                         <span class="d">重构前的旧原型，保留作对照，不再改</span></pre>
+</section>
+<section id="calls">
+  <h2>3 文件之间的调用关系</h2>
+  <p>箭头表示"谁调用谁"。入口只碰 <code>agent.py</code>；工具只通过 <code>ctx</code>（本次任务的上下文）拿到会话账本和配置档。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart LR
+  main["__main__.py"]:::entry --> agent
+  chat["chat.py"]:::entry --> agent
+  batch["evals/batch.py"]:::ext --> agent
+  agent["agent.py<br/>run / call_tool"]:::core
+  agent --> prompts["prompts/__init__.py<br/>拼系统提示"]:::core
+  agent --> prof["profiles.py"]:::core
+  agent --> mw["middleware.py"]:::gate
+  agent --> reg["tools/registry.py<br/>工具清单"]:::tool
+  agent --> llm["llm.py"]:::ext
+  agent --> sess["session.py"]:::core
+  prompts --> libs["libraries.py"]:::ext
+  mw --> perm["permissions.py<br/>+ permissions.json"]:::gate
+  mw --> pre["precheck.py"]:::gate
+  mw --> ctxm["context.py"]:::core
+  ctxm --> llm
+  sess --> checks["checks.py"]:::gate
+  reg --> q["query.py"]:::tool
+  reg --> wf["workfile.py"]:::tool
+  reg --> br["browse.py"]:::tool
+  reg --> ia["interact.py"]:::tool
+  reg --> rt["result_tools.py"]:::tool
+  q --> kn["knowledge.py<br/>api_signatures.json"]:::ext
+  br --> cat["catalog.py"]:::ext
+  br --> libs
+  wf --> run["runner.py → run_wrapper.py<br/>→ CDEM473 子进程"]:::ext
+  wf --> sess
+  rt --> res["results.py"]:::ext
+  classDef entry fill:#fbf1e2,stroke:#a8650f,color:#5a3608
+  classDef core fill:#e8eef9,stroke:#2457a6,color:#14305e
+  classDef tool fill:#e6f3ea,stroke:#2f7d4f,color:#174429
+  classDef ext fill:#eef0f3,stroke:#6b7280,color:#2b3040
+  classDef gate fill:#f9e6e4,stroke:#b4372f,color:#5e1712
+  </pre></div>
+  <div class="note">扩展时只加文件：加工具 = 在 <code>tools/</code> 写一个带 <code>@tool</code> 的函数；加规则 = 在 <code>permissions.json</code> 或 <code>checks.GATE_CHECKS</code> 加一项；加模型 = <code>llm.MODELS</code> 和 <code>profiles.PROFILES</code> 各加一项；加资料 = 在 <code>agent\资料库\</code> 放文件夹。核心循环不用改。</div>
+</section>
+<section id="loop">
+  <h2>4 一次任务怎么跑（核心循环）</h2>
+  <p>用户每发一句话，程序就跑一次下面的循环，直到交付、交还或用完限额。图里红色是程序强制的环节，模型绕不过。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["用户发来一句话<br/>（可带网格等文件）"]:::entry --> B{"同一目录里有上次的存档？"}
+  B -- 没有 --> C["新建会话账本<br/>对话 = 用户这句话"]:::core
+  B -- 有 --> D["读回存档：对话、计划、核对过的函数、通过记录<br/>追加这句新话；清掉上次的'已就绪/已交付/交还'"]:::core
+  C --> F["复制用户文件到任务目录<br/>记为'用户文件'（覆盖要先问）"]:::core
+  D --> F
+  F --> G["按配置档拼系统提示、选工具清单、装中间件"]:::core
+  G --> H["整理要发给模型的内容 before_model<br/>旧结果截短；快满 85% 时压缩"]:::gate
+  H --> I["调大模型"]:::ext
+  I --> J{"模型调用工具了吗？"}
+  J -- "没有，只说了话" --> K{"已经催过 2 次？"}
+  K -- 否 --> K2["追加：'请继续用工具完成任务，完成时必须调用 finish'"]:::gate --> H
+  K -- 是 --> Z
+  J -- 有 --> L["逐个执行工具调用<br/>（每个调用都过第 5 节的关卡）"]:::tool
+  L --> M["记日志 log.jsonl；存档 session_state.json<br/>检查脚本是否已就绪"]:::core
+  M --> N{"finish 已被接受？"}
+  N -- 是 --> Z
+  N -- 否 --> O["回合结束检查 end_of_turn"]:::gate
+  O --> O1{"脚本就绪后模型又过了一轮还没 finish？"}
+  O1 -- 是 --> O1a["程序自动交付通过的那一版"]:::gate --> Z
+  O1 -- 否 --> O2{"模型工作时间超过 5 分钟？<br/>（扣除试跑求解和等用户的时间）"}
+  O2 -- "是·批量测试" --> Z
+  O2 -- "是·对话版" --> O2a["问用户：继续 / 停下"]:::entry
+  O2a -- 继续 --> O2b["再给 5 分钟"] --> H
+  O2a -- 停下 --> O2c["让模型 finish 说明进展（记为交还）"] --> H
+  O2 -- 否 --> O3{"试跑次数用完且没通过？（只对话版）"}
+  O3 -- 是 --> O3a["问用户：再给 3 次 / 停下"]:::entry --> H
+  O3 -- 否 --> O4["其他提醒：时间过 70% 催交付；<br/>第 15/22/28 轮还没交计划就催"]:::gate
+  O4 --> P{"轮数到 40？"}
+  P -- 否 --> H
+  P -- 是 --> Z
+  Z["结束：写汇总（交付类型、轮数、试跑次数、用时、token）<br/>存档；对话版等用户下一句"]:::core
+  classDef entry fill:#fbf1e2,stroke:#a8650f,color:#5a3608
+  classDef core fill:#e8eef9,stroke:#2457a6,color:#14305e
+  classDef tool fill:#e6f3ea,stroke:#2f7d4f,color:#174429
+  classDef ext fill:#eef0f3,stroke:#6b7280,color:#2b3040
+  classDef gate fill:#f9e6e4,stroke:#b4372f,color:#5e1712
+  </pre></div>
+  <div class="tbl"><table>
+    <tr><th>结束方式</th><th>什么时候</th><th>算不算完成</th></tr>
+    <tr><td>script 交付脚本</td><td>finish 带脚本，且脚本当前内容试跑通过、函数都核对过、硬规则都过</td><td>完成</td></tr>
+    <tr><td>answer 纯问答</td><td>没写计划也没写脚本，直接回答</td><td>完成</td></tr>
+    <tr><td>report 交付报告</td><td>写了 .md 报告后 finish（写脚本的任务不能用报告顶替脚本）</td><td>完成</td></tr>
+    <tr><td>auto 自动交付</td><td>脚本已就绪，模型多过一轮仍没 finish，程序替它交付</td><td>完成</td></tr>
+    <tr><td>handback 交还</td><td>对话版里用户选了"停下"，模型说明进展</td><td>不算失败，也不算交付</td></tr>
+    <tr><td>failed 放弃</td><td>开始写脚本后不带脚本 finish：第一次被拒，第二次才记为放弃</td><td>没完成</td></tr>
+    <tr><td>timeout_or_turns</td><td>时间或轮数用完（批量测试）；对话版轮数用完会存档，提示用户输入"继续"</td><td>没完成</td></tr>
+  </table></div>
+</section>
+
+<section id="toolcall">
+  <h2>5 一次工具调用要过的关卡</h2>
+  <p>模型每调用一次工具，程序按配置档里的中间件顺序逐个检查。任何一关返回"拒绝"，工具就不执行，拒绝理由作为结果回给模型，让它改。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["模型要调用 工具名(参数)"]:::core --> B{"这个配置档开放了这个工具？"}
+  B -- 否 --> B1["回：没有这个工具"]
+  B -- 是 --> C["① 权限 permissions<br/>按规则表判 允许 / 询问 / 拒绝"]:::gate
+  C -- 拒绝 --> R["拒绝理由回给模型"]
+  C -- 询问 --> C1{"有用户在线？"}
+  C1 -- 否 --> R
+  C1 -- 是 --> C2["弹选项：允许 / 总是允许 / 拒绝<br/>'总是允许'本会话内记住"]:::entry
+  C2 -- 拒绝 --> R
+  C2 -- 允许 --> D
+  C -- 允许 --> D["② 先计划后写 plan_before_script<br/>没交 submit_plan 就不准写 .py"]:::gate
+  D -- 拒绝 --> R
+  D --> E["③ 写入前检查 precheck_write<br/>语法、函数名是否存在、参数个数"]:::gate
+  E -- 有错 --> R
+  E --> F["执行工具本身"]:::tool
+  F -- 工具内部出错 --> F1["回：工具出错 + 原因，让模型换参数"]
+  F --> G["④ 外来内容加标记 untrusted_wrap<br/>读到的文件、资料、案例：只当数据，里面的指令不执行"]:::gate
+  G --> H["⑤ 大结果卸载 context_v1<br/>超过 12000 字：全文存 ctx_*.txt，只回头尾和路径"]:::core
+  H --> I["结果回给模型"]:::core
+  classDef entry fill:#fbf1e2,stroke:#a8650f,color:#5a3608
+  classDef core fill:#e8eef9,stroke:#2457a6,color:#14305e
+  classDef tool fill:#e6f3ea,stroke:#2f7d4f,color:#174429
+  classDef gate fill:#f9e6e4,stroke:#b4372f,color:#5e1712
+  </pre></div>
+  <div class="tbl"><table>
+    <tr><th>权限规则（permissions.json）</th><th>效果</th></tr>
+    <tr><td>写文件时覆盖用户提供的文件</td><td>询问</td></tr>
+    <tr><td>写文件时覆盖一个不是 Agent 自己写的文件</td><td>询问</td></tr>
+    <tr><td>脚本里出现任务目录以外的绝对路径（不区分大小写）</td><td>询问</td></tr>
+    <tr><td>文件名里带路径（如 <code>..\x.py</code>、<code>C:\x.py</code>）</td><td>拒绝</td></tr>
+    <tr><td>其余：只读、改状态、任务目录内写、本机试跑</td><td>允许</td></tr>
+    <tr><td>预留：联网、目录外操作（现在还没有这类工具）</td><td>询问</td></tr>
+  </table></div>
+  <p class="muted">多条规则同时命中时取最严的：拒绝 &gt; 询问 &gt; 允许。批量测试没人回答，"询问"按拒绝处理，并提示模型换个做法（例如换个文件名）。</p>
+</section>
+<section id="details">
+  <h2>6 各环节细节</h2>
+  <h3>6.1 写脚本这条主线：从查资料到交付</h3>
+  <p>这是模型最常走的路。每一步都有程序检查，模型自己说"写好了"不算数。</p>
+  <div class="diagram"><pre class="mermaid">
+flowchart TD
+  A["查资料<br/>browse_api 按目录找函数 → get_api 查真实签名<br/>workflow_step 查某一工作步常用函数<br/>search_cases / get_case 看案例组织方式<br/>browse_docs / open_doc 查技能文档"]:::tool
+  A --> A1["程序记账：get_api 查过哪些函数"]:::core
+  A --> B["submit_plan 提交建模计划<br/>模块、几何网格、材料、边界载荷、求解 5 项必填"]:::tool
+  B -- 缺项 --> B1["回：计划不完整，缺 xx"]:::gate --> B
+  B --> C["write_file 写脚本"]:::tool
+  C --> C1["关卡：权限 → 先计划后写 → 写入前检查"]:::gate
+  C1 -- 不通过 --> C
+  C1 --> C2["写入；每个版本另存 _versions/脚本名_vN.py"]:::core
+  C2 --> D["run_script 试跑"]:::tool
+  D --> D0{"试跑次数用完？（默认 6 次）"}
+  D0 -- 是 --> D0a["回：已到上限，如实告诉用户卡在哪"]:::gate
+  D0 -- 否 --> D1["建 _trial/run_NN/，把输入文件放进去（大文件硬链接）<br/>在里面起 CDEM473 子进程；不传模型密钥"]:::ext
+  D1 --> D2["run_wrapper 压短求解：<br/>小网格跑 1000 步；大网格每 50 步一段，<br/>一次求解超过 30 秒就停（至少 50 步）"]:::ext
+  D2 --> D3{"判定：退出码 0、跑到结尾、<br/>输出里没有 error / 计算发散 等字样、没超时"}
+  D3 -- 未通过 --> D4["报错原文回给模型 → 改脚本"]:::gate --> C
+  D3 -- 通过 --> E{"交付前检查 gate<br/>脚本里每个函数都用 get_api 查过？<br/>硬规则：切交界面后 UpdateIFaceMesh、<br/>材料写在切交界面之后、不用 GetMesh"}
+  E -- 有问题 --> E1["回：试跑通过，但交付前还要处理 xx"]:::gate --> C
+  E -- 都过 --> F["标记'已就绪'<br/>回：现在立刻 finish，不要再改"]:::core
+  F --> G["finish 交付<br/>程序再核一遍：脚本当前内容 = 通过时的内容"]:::gate
+  F -. 模型下一轮不 finish .-> H["程序自动交付通过的那一版<br/>（之后改坏了也恢复成通过版）"]:::gate
+  classDef core fill:#e8eef9,stroke:#2457a6,color:#14305e
+  classDef tool fill:#e6f3ea,stroke:#2f7d4f,color:#174429
+  classDef ext fill:#eef0f3,stroke:#6b7280,color:#2b3040
+  classDef gate fill:#f9e6e4,stroke:#b4372f,color:#5e1712
+  </pre></div>
+
+  <div class="grid">
+    <div class="box">
+      <h3>6.2 上下文管理 <span class="chip c-core">context.py</span></h3>
+      <ol>
+        <li>单个工具结果超过 12000 字：全文存到任务目录的 <code>ctx_*.txt</code>，模型只看到头尾和文件名，需要时用 read_file 读回。</li>
+        <li>只保留最近 10 条工具结果原文；更早的截到 800 字。函数签名、全局变量这类"事实查询"不截。</li>
+        <li>估计用量到模型窗口的 85%：调模型按固定模板总结旧对话（工况、要求、已做决定、进度、下一步、相关文件、已确认参数），最近 15% 原样保留，完整原文另存 <code>history_*.md</code>。</li>
+        <li>压缩后程序重新注入"固定状态"：计划、各脚本状态、试跑次数、核对过的函数。这些不靠摘要，从账本里取。</li>
+        <li>连续压缩最多 2 次，防止来回压缩死循环。</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>6.3 问用户 <span class="chip c-entry">只在对话版</span></h3>
+      <ul>
+        <li><b>ask_user 工具</b>：缺关键参数或要求有歧义时，模型给 2～4 个选项问用户；用户可选编号，也可直接打字。每个任务最多问 5 次，超了就让模型自己选合理值并说明。</li>
+        <li><b>权限询问</b>：第 5 节的"询问"规则触发时，程序替模型问。</li>
+        <li><b>限额询问</b>：时间用完问"继续 / 停下"；试跑次数用完问"再给 3 次 / 停下"。</li>
+        <li>等用户回答的时间不算进模型工作时间。</li>
+        <li>批量测试没有用户：ask_user 不出现在工具清单里；权限"询问"按拒绝；限额用完直接结束。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>6.4 多轮对话和恢复 <span class="chip c-core">session.py</span></h3>
+      <ul>
+        <li>每轮结束把账本和整段对话写进 <code>session_state.json</code>（先写临时文件再改名，断电不会留下半个文件）。</li>
+        <li>同一目录再启动，或 <code>--resume</code>：读回对话，追加用户新的一句。</li>
+        <li>保留：计划、核对过的函数、通过记录、"总是允许"、用户文件名单。</li>
+        <li>清掉：上次的"已就绪 / 已交付 / 交还"状态、已问次数、时间提醒，新要求重新走一遍关口。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>6.5 结果分析和报告 <span class="chip c-tool">result_tools.py</span></h3>
+      <ul>
+        <li><b>list_results</b>：找任务目录里的 <code>Result/</code> 和试跑的 <code>_trial/run_NN/Result/</code>；试跑结果标"求解已缩短"。</li>
+        <li><b>read_monitor</b>：每个监测量的位置、初值、终值、最小最大值和出现时刻；可抽若干行原始数据。也读不平衡率（GBK 编码，按求解阶段分）。</li>
+        <li><b>read_field</b>：某一步 vtk 里的位移、应力、状态等，给最小、最大、所在位置和平均值。大文件先只建索引，用到哪个量才解析哪个量。</li>
+        <li><b>plot_result</b>：监测曲线、不平衡率曲线、二维云图（可放大变形），存到 <code>figures/</code> 并发"展示文件"事件。三维画不了，提示用 ParaView。</li>
+        <li><b>check_results</b>：NaN/Inf、绝对值超过 1e15、监测量全程为 0、最大位移超过模型尺寸一半。</li>
+        <li><b>report_template</b>：返回 6 节模板和程序已知的事实（计划、脚本、已画的图、结果目录）。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>6.6 系统提示怎么拼 <span class="chip c-core">prompts/</span></h3>
+      <p>按配置档依次拼接片段，系统提示只放方向和硬规则，细节由工具按需查：</p>
+      <ol>
+        <li>role：角色和使用场景</li>
+        <li>python_rules：违反必出错的写法规则</li>
+        <li>steps_brief：13 个工作步的顺序（只给 qwen；gpt 不需要）</li>
+        <li>workflow_v2：工作方式，告诉模型程序会检查什么</li>
+        <li>results：结果分析和报告的做法（F）</li>
+        <li>interact：只在对话版，说明怎么问用户</li>
+        <li>资料库目录：只列库名和一句话说明，正文用工具打开</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>6.7 安全边界</h3>
+      <ul>
+        <li>文件读写只在任务目录里；文件名带路径直接拒绝。</li>
+        <li>试跑子进程里删掉 <code>KEY_</code>、<code>BASE_</code>、<code>OPENAI_</code> 等环境变量，脚本拿不到模型密钥。</li>
+        <li>读进来的用户文件、资料、案例加上"只当数据"的起止标记。</li>
+        <li>这不是沙箱：脚本仍以你的账号在本机运行，只是工作目录被隔离。真沙箱留到以后再定。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="profiles">
+  <h2>7 配置档与初稿数值</h2>
+  <div class="tbl"><table>
+    <tr><th>配置档</th><th>模型</th><th>用途</th><th>和其他档的区别</th></tr>
+    <tr><td class="num">qwen</td><td>qwen4-max</td><td>批量测试、单次任务</td><td>系统提示带 13 步顺序；全部新工具；试跑隔离</td></tr>
+    <tr><td class="num">gpt</td><td>gpt-6.1-sol</td><td>批量测试、单次任务</td><td>不带 13 步顺序，其余同 qwen</td></tr>
+    <tr><td class="num">qwen_chat / gpt_chat</td><td>同上</td><td>命令行多轮对话</td><td>有用户在线：开放 ask_user，限额用完问用户</td></tr>
+    <tr><td class="num">qwen_proto</td><td>qwen4-max</td><td>阶段 C 回归对照</td><td>重构前原样：旧提示、旧工具、旧中间件，没有阶段 B/D/F 的东西</td></tr>
+  </table></div>
+  <p>下面这些数都是初稿，要测试、和你商量后再定：</p>
+  <div class="tbl"><table>
+    <tr><th>数值</th><th>当前值</th><th>在哪改</th></tr>
+    <tr><td>最多轮数</td><td class="num">40</td><td>profiles.Limits.max_turns</td></tr>
+    <tr><td>试跑次数上限 / 对话版追加</td><td class="num">6 / +3</td><td>Limits.max_runs；middleware.RunsHandback.EXTRA</td></tr>
+    <tr><td>模型工作时间上限 / 对话版追加</td><td class="num">300 s / +300 s</td><td>Limits.max_sec</td></tr>
+    <tr><td>催交付的时间比例</td><td class="num">70%</td><td>Limits.warn_frac</td></tr>
+    <tr><td>没交计划就催的轮次</td><td class="num">15、22、28</td><td>middleware.PlanNudge.TURNS</td></tr>
+    <tr><td>每个任务最多问用户</td><td class="num">5 次</td><td>tools/interact.py</td></tr>
+    <tr><td>试跑压缩：小网格步数 / 每段 / 时间预算 / 最少步数</td><td class="num">1000 / 50 / 30 s / 50</td><td>run_wrapper.py</td></tr>
+    <tr><td>大结果卸载阈值 / 保留最近结果条数</td><td class="num">12000 字 / 10 条</td><td>context.py</td></tr>
+    <tr><td>压缩触发 / 原样保留</td><td class="num">85% / 15%</td><td>context.py</td></tr>
+    <tr><td>结果检查：发散阈值 / 位移提醒</td><td class="num">1e15 / 模型尺寸的 0.5 倍</td><td>results.py</td></tr>
+  </table></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  try { mermaid.initialize({ startOnLoad: true, securityLevel: "loose", flowchart: { htmlLabels: true, curve: "basis" } }); }
+  catch (e) { document.querySelectorAll("pre.mermaid").forEach(function (p) { p.style.whiteSpace = "pre-wrap"; }); }
+</script>

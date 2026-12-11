@@ -1,0 +1,1169 @@
+{
+ "Gravity": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Gravity | 1 | F | 不限 | 设置全局坐标系下三个方向的重力加速度值，当通过命令blkdyn.SetMat(<>)、pdyna.SetMat(<>)设置材料参数，或通过命令blkdyn.ApplyGravity(<>)、pdyna.ApplyGravity(<>)设置重力时，自动根据重力加速度值计算3个方向的重力分量。 | 0",
+   " | 2 | F | -9.8",
+   " | 3 | F | 0"
+  ]
+ },
+ "UnBalance_Ratio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "UnBalance_Ratio | 1 | F | ≥0.0 | 系统达到稳定时的不平衡率，dyna.Solve()求解时，自动退出求解的条件。 | 1e-5"
+  ]
+ },
+ "Large_Displace": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Large_Displace | 1 | I | 0、1 | 是否开启大变形计算，0-不开启，1-开启。 | 0"
+  ]
+ },
+ "If_Virtural_Mass": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "If_Virtural_Mass | 1 | I | 0、1 | 是否开启虚质量计算（适用于静态或准静态问题），0-不开启，1-开启。 | 1"
+  ]
+ },
+ "Virtural_Step": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Virtural_Step | 1 | F | 0.0-1.0 | 虚质量时步。 | 0.5"
+  ]
+ },
+ "Iter_Now": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Iter_Now | 1 | I | ≥0 | 迭代步数 | 0"
+  ]
+ },
+ "Exit_Iter": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Exit_Iter | 1 | I | ≥0 | 采用dyna.Solve()进行求解时，当达到此时步时，自动退出求解。 | 200000000"
+  ]
+ },
+ "Time_Step": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Time_Step | 1 | F | ≥0.0 | 块体计算、颗粒计算、冲击波计算、渗流计算、热传导计算、杆件计算等的计算时步。 | 1e-4"
+  ]
+ },
+ "Time_Now": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Time_Now | 1 | F | ≥0.0 | 当前的时间。 | 0.0"
+  ]
+ },
+ "Auto_Cal_TimeStep": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Auto_Cal_TimeStep | 1 | I | 0、1 | 是否每次计算（Solve、DynaCycle）前自动调整计算时步，0-不调整，1-调整。 | 0"
+  ]
+ },
+ "TimeStep_AutoCorrectRatio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "TimeStep_AutoCorrectRatio | 1 | F | >0.0 | 时步比例因子。当Auto_Cal_TimeStep为真时，该参数起作用；Auto_Cal_TimeStep计算的时步乘以本比例因子，获得最终的计算时步。 | 1.0"
+  ]
+ },
+ "Stop_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-01.md",
+  "rows": [
+   "Stop_Cal | 1 | I | 0、1 | 是否停止核心计算，0-不停止，1-停止。该指标适用于C++二次开发时在用户自定义核心迭代步中让核心求解按照用户设定的指标自动停止。 | 0"
+  ]
+ },
+ "Output_Interval": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Output_Interval       | 1            | I            | >0           | 计算结果输出的时步间隔，在Result文件夹下产生相应的结果文件，向主界面推送结果供显示。 | 5000       |"
+  ]
+ },
+ "Moniter_Iter": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Moniter_Iter          | 1            | I            | >0           | 时程数据的监测步长，每隔设定的步长，将记录下监测数据。       | 10         |"
+  ]
+ },
+ "Msr_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Msr_Out               | 1            | I            | 0、1         | 是否将结果文件输出为GDEM平台可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "GiD_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| GiD_Out               | 1            | I            | 0、1         | 是否将结果文件输出为GiD软件可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "Tecplot_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Tecplot_Out           | 1            | I            | 0、1         | 是否将结果文件输出为Tecplot软件可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "Patran_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Patran_Out            | 1            | I            | 0、1         | 是否将结果文件输出为Patran软件可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "Flac3D_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Flac3D_Out            | 1            | I            | 0、1         | 是否将结果文件输出为Flac3D软件可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "Paraview_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Paraview_Out          | 1            | I            | I            | 是否将结果文件输出为Paraview软件可以读入的格式，0-不输出，1-输出。 | 0          |"
+  ]
+ },
+ "UnBalRFile_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| UnBalRFile_Out        | 1            | I            | 0、1         | 是否在Result文件夹下输出系统不平衡率的统计文件，0-不输出，1-输出。 | 1          |"
+  ]
+ },
+ "HistFile_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| HistFile_Out          | 1            | I            | 0、1         | 是否在Result文件夹下输出监测信息的时程数据，0-不输出，1-输出。 | 1          |"
+  ]
+ },
+ "SaveFile_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| SaveFile_Out          | 1            | I            | 0、1         | 是否在Result文件夹下输出*.sav文件，供后续恢复计算及数据处理使用。 | 0          |"
+  ]
+ },
+ "Bar_Out": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Bar_Out               | 1            | I            | 0、1         | 是否将设定时步的杆件信息输出为文本格式，0-不输出，1-输出。   | 0          |"
+  ]
+ },
+ "Auto_Put_Data_To_Host": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Auto_Put_Data_To_Host | 1            | I            | 0、1         | 计算过程中，是否允许核心模块向平台自动推送网格、云图数据。有时推送数据过大，或多次重复推送，导致数据帧数太多，此时可以关掉自动输出开关。0-关闭；1-打开。 | 1          |"
+  ]
+ },
+ "Damage_Grade_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-02.md",
+  "rows": [
+   "| Damage_Grade_Option   | 1            | I            | 0、1         | 是否打印毁伤等级，0-不打印，1-打印。此开关需要配合blkdyn.PrintDamageGrade()接口使用，具体为：打开此开关后，在计算结束后键入blkdyn.PrintDamageGrade()接口，并在终端界面打印特定区域的坑道毁伤等级。 | 0          |",
+   "|                       | 2            | I            | 1、2、3      | 坑道轴向方向，1-X方向，2-Y方向，3-Z方向                      |            |",
+   "|                       | 3            | F            | 无限制       | X方向的下限值。                                              |            |",
+   "|                       | 4            | F            | 无限制       | X方向的上限值。                                              |            |",
+   "|                       | 5            | F            | 无限制       | Y方向的下限值。                                              |            |",
+   "|                       | 6            | F            | 无限制       | Y方向的上限值。                                              |            |",
+   "|                       | 7            | F            | 无限制       | Z方向的下限值。                                              |            |",
+   "|                       | 8            | F            | 无限制       | Z方向的上限值。                                              |            |"
+  ]
+ },
+ "Mechanic_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|      Mechanic_Cal       |      1       |      I       |     0、1     | 是否开启固体力学计算，0-不开启，1-开启。                     | 1          |"
+  ]
+ },
+ "Solid_Cal_Mode": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|     Solid_Cal_Mode      |      1       |      I       |     1、2     | 单元固体应力的计算模式，1-混合离散有限体积、2-简单有限体积。 | 1          |"
+  ]
+ },
+ "HourGlass_Damp_Factor": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|  HourGlass_Damp_Factor  |      1       |      F       |     ≥0.0     | 沙漏阻尼，当单元的应力求解模式为简单有限体积法（单点积分法）时起作用。一般而言，对于虚质量问题，系数可取100-5000，对于动态真实质量问题，系数可取0.05-0.15。 | 0.15       |"
+  ]
+ },
+ "DP_Model_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|     DP_Model_Option     |      1       |      I       |   1、2、3    | 单元的DP模型与MC模型参数对应的关系。l 1-内部适应，比MC 模型危险；l 2-等面积，与MC 模型基本一致；l 3-外部适应，比MC模型安全。 | 1          |"
+  ]
+ },
+ "UbJoint_Mode_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|   UbJoint_Mode_Option   |      1       |      I       |     1、2     | 单元遍布节理模型的破坏计算类型，1-脆性断裂模型，2-理想弹塑性模量 | 1          |"
+  ]
+ },
+ "Creep_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|        Creep_Cal        |      1       |      I       |     0、1     | 是否开启蠕变计算，0-不开启，1-开启。                         | 0          |"
+  ]
+ },
+ "Creep_G_Inherit": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|     Creep_G_Inherit     |      1       |      I       |     0、1     | 是否从块体的材料中继承蠕变计算时用的剪切模量，0-不继承，1-继承。 | 0          |"
+  ]
+ },
+ "Auto_Creep_Time": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|     Auto_Creep_Time     |      1       |      I       |     0、1     | 蠕变计算时是否根据不平衡率自动调整时步，0-不调整，1-调整。   | 0          |"
+  ]
+ },
+ "Elem_Plastic_Cal_Creep": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "| Elem_Plastic_Cal_Creep  |      1       |      I       |     0、1     | 是否进入塑性的单元才计算蠕变，0-不是，1-是。                 | 0          |"
+  ]
+ },
+ "If_Cal_Rayleigh": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|     If_Cal_Rayleigh     |      1       |      I       |     0、1     | 是否计算瑞利阻尼，0-不计算，1-计算。                         | 0          |"
+  ]
+ },
+ "RDamp_Input_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|   RDamp_Input_Option    |      1       |      I       |     1、2     | 瑞利阻尼的输入模式，1-按照刚度阻尼、质量阻尼方式输入，2-按照临界阻尼比、显著频率方式。 | 1          |"
+  ]
+ },
+ "If_Bulk_Nolinear": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|    If_Bulk_Nolinear     |      1       |      I       |     0、1     | 单元应力计算时，当单元处于压缩状态，是否考虑体积模量的非线性，0-不考虑，1-考虑。该设置对块体单元及PCMM颗粒均起作用。 | 0          |"
+  ]
+ },
+ "Block_Soften_Value": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|   Block_Soften_Value    |      1       |      F       |     >0.0     | 体积膨胀发生断裂的极限应变（单元模型为应变软化模型时起作用，SoftenMC） | 0.01       |",
+   "|                         |      2       |      F       |     >0.0     | 等效剪切发生断裂的极限应变（单元模型为应变软化模型时起作用，SoftenMC） | 0.03       |"
+  ]
+ },
+ "If_Elem_Soften_K_G": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|   If_Elem_Soften_K_G    |      1       |      I       |     0、1     | 当单元的模型为应变软化模型（SoftenMC）时，在折减抗拉强度及粘聚力的同时，是否折减体积模量及剪切模量。模量的折减极限为初始模量的1/1000。0-不折减，1-折减。 | 0          |"
+  ]
+ },
+ "If_ElemJoint_Model": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|   If_ElemJoint_Model    |      1       |      I       |     0、1     | 是否打开细观节理单元本构开关，0-关闭，1-打开。当打开此开关后，可以把通过blkdyn.SetElemJointMat接口设置该本构对应的参数，此时所施加节理穿过的单元设置为细观节理单元本构\"ElemJoint\". | 0          |"
+  ]
+ },
+ "K_G_Degrad_With_Strain": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "| K_G_Degrad_With_Strain  |      1       |      I       |     0、1     | 当单元的本构为线弹性模型（linear）、DP模型、MC模型、应变软化模型（SoftenMC）、遍布节理模型（Joint）时，是否根据体积总应变及等效剪切总应变，自动折减体积模量及剪切模量。0-不折减，1-折减。 | 0          |",
+   "|                         |      2       |      F       |     ≥0.0     | 体积模量开始弱化的体积总应变下限。                           | 0.0        |",
+   "|                         |      3       |      F       |     ≥0.0     | 体积模量开始弱化的体积总应变上限。                           | 0.01       |",
+   "|                         |      4       |      F       |     ≥0.0     | 体积模量极限弱化系数。当弱化的体积模量小于初始模量乘以极限弱化系数时，等于初始模量乘以极限弱化系数。 | 0.2        |",
+   "|                         |      5       |      F       |     ≥0.0     | 剪切模量开始弱化的等效剪切总应变下限。                       | 0.0        |",
+   "|                         |      6       |      F       |     ≥0.0     | 剪切模量开始弱化的等效剪切总应变上限。                       | 0.01       |",
+   "|                         |      7       |      F       |     ≥0.0     | 剪切模量极限弱化系数。当弱化的剪切模量小于初始模量乘以极限弱化系数时，等于初始模量乘以极限弱化系数。 | 0.2        |",
+   "|                         |      8       |      I       |      ≥1      | 执行模量弱化的单元组号下限。                                 | 1          |",
+   "|                         |      9       |      I       |      ≥1      | 执行模量弱化的单元组号上限。                                 | 1          |"
+  ]
+ },
+ "Elem_Kill_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|    Elem_Kill_Option     |      1       |      I       |  0、1、2、3  | 失效准则类型号Type，0-不执行KILL计算，1-塑性应变准则，2-总应变准则，3-损伤因子准则。 | 0          |",
+   "|                         |      2       |      F       |     >0.0     | 临界值1，当某单元的值超过该临界值，Kill该单元；如果Type=1，等效塑性剪应变；如果Type=2，等效总剪应变；如果Type=3，剪切损伤因子。 | 0.03       |",
+   "|                         |      3       |      F       |     >0.0     | 临界值2，当某单元的值超过该临界值，Kill该单元；如果Type=1，最大拉伸塑性应变；如果Type=2，最大拉伸总应变；如果Type=3，拉伸损伤因子。 | 0.01       |",
+   "|                         |      4       |      I       |      >0      | 执行Kill操作的单元组号下限值。                               | 1          |",
+   "|                         |      5       |      I       |      >0      | 执行Kill操作的单元组号上限值。                               | 1          |"
+  ]
+ },
+ "Elem_Out_Kill": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|      Elem_Out_Kill      |      1       |      I       |   0、1、2    | 单元超出或进入某一坐标区域是否删除单元并统计单元质量以便后续自动停止计算。0-不执行该命令，1-删除单元（不让其参与计算）并允许执行自动停止计算判断（Elem_Out_Stop_Cal），2-不删除单元但允许执行自动停止计算。 | 0          |",
+   "|                         |      2       |      F       |    无限制    | X方向的下限值。                                              | -100.0     |",
+   "|                         |      3       |      F       |    无限制    | X方向的上限值。                                              | 100.0      |",
+   "|                         |      4       |      F       |    无限制    | Y方向的下限值。                                              | -100.0     |",
+   "|                         |      5       |      F       |    无限制    | Y方向的上限值。                                              | 100.0      |",
+   "|                         |      6       |      F       |    无限制    | Z方向的下限值。                                              | -100.0     |",
+   "|                         |      7       |      F       |    无限制    | Z方向的上限值。                                              | 100.0      |",
+   "|                         |      8       |      I       |     0、1     | 进入区域选型。0-超过区域删除，1-进入区域删除                 | 0          |"
+  ]
+ },
+ "Elem_Out_Stop_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "|    Elem_Out_Stop_Cal    |      1       |      I       |     0、1     | 设某些组号的单元进入设定区域且质量达到设定值，是否立即停止本阶段的计算。0-不执行该命令，1-执行该命令。该命令必须依附于命令Elem_Out_Kill，且Elem_Out_Kill的第一个分量必须为1或2。 | 0          |",
+   "|                         |      2       |      I       |      >0      | 执行质量统计的组号下限                                       | 0          |",
+   "|                         |      3       |      I       |      >0      | 执行质量统计的组号上限                                       | 0          |",
+   "|                         |      4       |      F       |     >0.0     | 临界质量（即退出本次求解的质量）                             | 0.0        |"
+  ]
+ },
+ "If_Rota_Use_Nodal_Coord": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-03.md",
+  "rows": [
+   "| If_Rota_Use_Nodal_Coord |      1       |      I       |     0、1     | 块体单元施加旋转操作，是否根据两个节点的确定法向。           | 0          |"
+  ]
+ },
+ "Contact_Search_Method": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|       Contact_Search_Method       |      1       |      I       |     1、2     | 块体、颗粒接触搜索模式。1-九宫格法，2-单格法。当网格尺度基本一致时，可采用九宫格法，当网格尺度差异较大时，应采用单格法。 |     1      |"
+  ]
+ },
+ "Memory_Factor": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|           Memory_Factor           |      1       |      I       |     >0.0     | 当搜索模式为2时，往往需要比较大的内存。软件内部对可用内存进行了自动计算，并设置了较大的安全系数，确保内存不超限。但这也限制了接触搜索性能（当Cell尺寸大于最小网格尺寸时，随着Cell尺寸的减小，搜索效率会提升，但内存占用量会增大）。通过调大Memory_Factor，可以放松对内存的限制，可以用更小的Cell尺寸进行背景格子划分。 |    1.0     |"
+  ]
+ },
+ "Max_Cell_Length": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|          Max_Cell_Length          |      1       |      F       |     >0.0     | 空间格子的最大尺寸，当接触搜索模式为1时起作用。              |    0.0     |"
+  ]
+ },
+ "Min_Cell_Length": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|          Min_Cell_Length          |      1       |      F       |     >0.0     | 空间格子的最小尺寸，当接触搜索模式为2时起作用。              |    1e20    |"
+  ]
+ },
+ "If_Opti_Cell_Length": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|        If_Opti_Cell_Length        |      1       |      I       |     0、1     | 是否优化空间格子最大及最小尺寸，0-不优化，1-优化。如果为1，则将最大格子尺寸及最小格子尺寸设定为单元（颗粒）的最大尺寸及最小尺寸。 |     1      |"
+  ]
+ },
+ "If_Renew_Contact": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|         If_Renew_Contact          |      1       |      I       |     0、1     | 是否计算接触更新，0-不计算，1-计算。                         |     0      |"
+  ]
+ },
+ "Renew_Interval": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|          Renew_Interval           |      1       |      I       |      >0      | 子空间格子的更新步长，每隔设定的步长，子空间的格子范围及格子内的单元更新一次。 |    100     |"
+  ]
+ },
+ "If_Renew_Bound_Box": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|        If_Renew_Bound_Box         |      1       |      I       |     0、1     | 是否更新单元、颗粒的子空间边界，若更新，则每隔Renew_Interval，将会重新根据单元、颗粒坐标生成新的空间Cell。 |     0      |"
+  ]
+ },
+ "If_Cal_EE_Contact": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|         If_Cal_EE_Contact         |      1       |      I       |     0、1     | 三维块体接触碰撞，是否计算棱棱接触，0-不计算，1-计算。       |     0      |"
+  ]
+ },
+ "Target_Block_Array_Size": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      Target_Block_Array_Size      |      1       |      I       |      >0      | 半弹簧中存储的潜在目标块的最大数量                           |     8      |"
+  ]
+ },
+ "Shrunken_Ratio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|          Shrunken_Ratio           |      1       |      F       |   0.01-0.1   | 接触搜索时，顶点向面心缩进形成半弹簧的缩进比例。             |    0.01    |"
+  ]
+ },
+ "Contact_Detect_Tol": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|        Contact_Detect_Tol         |      1       |      F       |     >0.0     | 接触容差，两个实体的距离小于接触容差，则建立接触。           |    1e-3    |"
+  ]
+ },
+ "If_ContTol_Auto_C": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|         If_ContTol_Auto_C         |      1       |      I       |     0、1     | 执行计算前，是否自动修正接触容差，0-不修正，1-修正。如果为1，当通过Contact_Detect_Tol设定的容差超过通过Shrunken_Ratio设定的缩进距离的0.9倍时，将容差限定在0.9倍缩进距离。 |     1      |"
+  ]
+ },
+ "If_Find_Contact_OBT": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|        If_Find_Contact_OBT        |      1       |      I       |     0、1     | 是否仅通过单元拓扑信息寻找初始接触，0-不是，1是。如果为1，则两个交界面在创建前为公共面时才建立接触关系。 |     0      |"
+  ]
+ },
+ "If_Find_Contact_BDG": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|        If_Find_Contact_BDG        |      1       |      I       |     0、1     | 接触检索过程中，是否只有当两个块体属于不同组的时候才找接触，0-不是，1-是。 |     0      |"
+  ]
+ },
+ "Contact_Cal_Quantity": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|       Contact_Cal_Quantity        |      1       |      I       |     0、1     | 接触力计算时，是否采用全量法。0-增量法，1-全量法。           |     0      |"
+  ]
+ },
+ "If_ContFrac_Reduced_Mat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_ContFrac_Reduced_Mat      |      1       |      I       |     0、1     | 在块体所有的接触模型中，接触面破裂后，是否同时折减刚度及摩擦系数，0-不折减，1-折减。破裂后模型所采用的最终值 = 初始值×完整度因子。 |     0      |",
+   "|                                   |      2       |      F       |   0.0-1.0    | 法向刚度完整度因子。                                         |    1.0     |",
+   "|                                   |      3       |      F       |   0.0-1.0    | 切向刚度完整度因子。                                         |    1.0     |",
+   "|                                   |      4       |      F       |   0.0-1.0    | 摩擦系数完整度因子。                                         |    1.0     |"
+  ]
+ },
+ "If_ContRiF_Cal_ViscDamp": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_ContRiF_Cal_ViscDamp      |      1       |      I       |     0、1     | 当块体单元与刚性面产生接触时，是否开启粘性阻尼计算开关，0-不开启，1-开启。 |     0      |",
+   "|                                   |      2       |      F       |   0.0-1.0    | 临界阻尼比。                                                 |    0.0     |"
+  ]
+ },
+ "If_Contact_Use_FaceMat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_Contact_Use_FaceMat       |      1       |      I       |     0、1     | 单元与刚性面、颗粒与刚性面、颗粒与块体接触时，是否采用刚性面或块体的参数。 |     0      |"
+  ]
+ },
+ "If_Contact_Use_GlobMat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_Contact_Use_GlobMat       |      1       |      I       |     0、1     | 单元与刚性面、颗粒与刚性面、颗粒与块体接触是否采用全局的值，0-不采用，1-采用。如果为1，If_Contact_Use_FaceMat的设置失效。 |     0      |",
+   "|                                   |      2       |      I       |   1、2、3    | 全局模型号。1-线弹性模型，2-脆断模型，3-理想弹塑性模型。     |     1      |",
+   "|                                   |      3       |      F       |     >0.0     | 法向刚度。                                                   |    1e10    |",
+   "|                                   |      4       |      F       |     >0.0     | 切向刚度。                                                   |    1e10    |",
+   "|                                   |      5       |      F       |     ≥0.0     | 抗拉强度。                                                   |    0.0     |",
+   "|                                   |      6       |      F       |     ≥0.0     | 粘聚力。                                                     |    0.0     |",
+   "|                                   |      7       |      F       |     ≥0.0     | 摩擦角。                                                     |    0.0     |"
+  ]
+ },
+ "If_Stiff_Use_Set_Value": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_Stiff_Use_Set_Value       |      1       |      I       |     0、1     | 单元与刚性面、颗粒与刚性面、颗粒与块体接触的刚度是否采用输入值，0-不采用，1-采用。 |     0      |"
+  ]
+ },
+ "Config_JSSDM": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|           Config_JSSDM            |      1       |      I       |     0、1     | 接触面计算时，是否包含应变强度分布模型，0-不包含，1-包含。   |     0      |"
+  ]
+ },
+ "If_Kn_Nolinear": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|          If_Kn_Nolinear           |      1       |      I       |     0、1     | 接触计算时，当接触处于压缩状态，是否考虑法向接触刚度的非线性，0-不考虑，1-考虑。 |     0      |",
+   "|                                   |      2       |      F       |     >0.0     | 计算非线性刚度时所用到的特征长度。                           |    0.1     |"
+  ]
+ },
+ "Interface_Soften_Value": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      Interface_Soften_Value       |      1       |      F       |     >0.0     | 法向拉伸发生断裂的极限应变（SSMC模型时起作用）               |    0.01    |",
+   "|                                   |      2       |      F       |     >0.0     | 切向剪切发生断裂的极限应变（SSMC模型时起作用）               |    0.03    |"
+  ]
+ },
+ "Indep_CharL": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|            Indep_CharL            |      1       |      F       |     >0.0     | 设置接触面的特征厚度，在接触面模型为SSMC及SRBMC时计算特征应变及特征应变率时使用。如果输入的特征长度小于0，则特征长度采用模型中最大单元尺寸与最小单元尺寸的平均值进行计算。 |    1.0     |"
+  ]
+ },
+ "If_InterF_Soften_Kn_Kt": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_InterF_Soften_Kn_Kt       |      1       |      I       |     0、1     | 当接触面的模型为应变软化模型（SSMC）或断裂能模型（FractureEnergy）时，在折减抗拉强度及粘聚力的同时，是否同时折减法向刚度及切向刚度。刚度的折减极限为初始刚度的1/1000。0-不折减，1-折减。 |     0      |"
+  ]
+ },
+ "Strain_Ratio_Pram": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|         Strain_Ratio_Pram         |      1       |      F       |     ≥0.0     | 拉伸应变率指数，当接触面模型为考虑应变率效应的Mohr-Coulomb脆性断裂模型（SRBMC）时其作用。 |    0.0     |",
+   "|                                   |      2       |      F       |     ≥0.0     | 剪切应变率指数，当接触面模型为应变率模型时其作用。           |    0.0     |"
+  ]
+ },
+ "If_Auto_Create_Contact": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      If_Auto_Create_Contact       |      1       |      I       |     0、1     | 计算过程中，若某单元被Kill，是否在其邻居单元的公共面上自动创建接触。0-不创建，1-创建。 |     0      |",
+   "|                                   |      2       |      I       |     0、1     | 计算过程中，是否在单元自由面上自动创建接触。0-不创建，1-创建。 |     0      |"
+  ]
+ },
+ "Auto_Contact_Stiff_Ratio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|     Auto_Contact_Stiff_Ratio      |      1       |      F       |     >0.0     | 自动创建的接触面，其接触刚度的比例因子，默认为10.0，即为单元特征刚度的10倍 |    10.0    |"
+  ]
+ },
+ "Block_Rdface_Contact_Scheme": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|    Block_Rdface_Contact_Scheme    |      1       |      I       |   1、2、3    | 块体与刚性面接触模式，1-块体的半弹簧去找刚性面的面；2-刚性面的点去找块体面；3-包含1及2。 |     1      |"
+  ]
+ },
+ "If_Cal_BlkEdge_RdfaceEdge_Contact": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "| If_Cal_BlkEdge_RdfaceEdge_Contact |      1       |      I       |     0、1     | 是否计算块体半棱与刚性面棱的接触计算，0-不开启；1-开启。     |     1      |"
+  ]
+ },
+ "IntF_RSFP": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|             IntF_RSFP             |      1       |      F       |     >0.0     | 速度状态摩擦模型参数：*a*（直接速度效应本构参数），当接触面模型为\"RSFM\"时起作用。 |    0.01    |",
+   "|                                   |      2       |      F       |     >0.0     | 速度状态摩擦模型参数：*b*（过渡强弱本构参数），当接触面模型为\"RSFM\"时起作用。 |   0.013    |",
+   "|                                   |      3       |      F       |     >0.0     | 速度状态摩擦模型参数：*mu0*（参考速度v0下的摩擦系数），当接触面模型为\"RSFM\"时起作用。 |    0.75    |",
+   "|                                   |      4       |      F       |     >0.0     | 速度状态摩擦模型参数：*v0*（参考速度，m/s），当接触面模型为\"RSFM\"时起作用。 |   1.0e-5   |",
+   "|                                   |      5       |      F       |     >0.0     | 速度状态摩擦模型参数：*Dc*（参考滑动距离，m），当接触面模型为\"RSFM\"时起作用。 |   3.0e-6   |",
+   "|                                   |      6       |      F       |     ≥0.0     | 速度状态摩擦模型参数：*Sita0*（状态量初始值），当接触面模型为\"RSFM\"时起作用。 |    0.0     |"
+  ]
+ },
+ "Rdface_NormalDir_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-04.md",
+  "rows": [
+   "|      Rdface_NormalDir_Option      |      1       |      I       |  0、1、2、3  | 块体半弹簧与刚性面接触时，刚性面法向的计算模式。0-不指定法向，根据块体体心与刚性面面心确定法向；1-设定法向（或刚性面法向与设定法向点积小于0，调整法向）；2-放射型法向（根据刚性面面心与设定坐标确定的法向，调整刚性面法向，刚性面法向远离设定坐标点）；3-汇聚型法向（根据刚性面面心与设定坐标确定的法向，调整刚性面法向，刚性面法向靠近设定坐标点）。 |     0      |",
+   "|                                   |      2       |      F       |      /       | 法向X方向分量（X方向坐标）                                   |    0.0     |",
+   "|                                   |      3       |      F       |      /       | 法向Y方向分量（Y方向坐标）                                   |    0.0     |",
+   "|                                   |      4       |      F       |      /       | 法向Z方向分量（Z方向坐标）                                   |    1.0     |"
+  ]
+ },
+ "Config_PoreSeepage": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   Config_PoreSeepage    |      1       |      I       |     0、1     | 是否包含孔隙渗流计算，0-不包含，1-包含。                     |     0      |"
+  ]
+ },
+ "PoreSeepage_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|     PoreSeepage_Cal     |      1       |      I       |     0、1     | 是否开启孔隙渗流计算，0-不开启，1-开启。                     |     0      |"
+  ]
+ },
+ "If_Biot_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|       If_Biot_Cal       |      1       |      I       |     0、1     | 孔隙渗流计算时，是否开启Biot渗流应力耦合计算模式，0-不开启，1-开启。 |     0      |"
+  ]
+ },
+ "If_Langmuir_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|     If_Langmuir_Cal     |      1       |      I       |     0、1     | 孔隙渗流计算时，是否开启Langmuir吸附-解吸附计算，0-不开启，1-开启。 |     1      |"
+  ]
+ },
+ "Seepage_Mode": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|      Seepage_Mode       |      1       |      I       |  1、2、3、4  | 孔隙、裂隙渗流的模式，1-瞬态可压缩液体渗流，2-瞬态可压缩气体渗流，3-稳态不可压缩液体渗流，4-快速渗流模式（对于孔隙渗流只有1-2起作用） |     1      |"
+  ]
+ },
+ "Liquid_Seepage_Law": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   Liquid_Seepage_Law    |      1       |      I       |     1、2     | 1-牛顿流体（Newtonian law）， 2-宾汉流体（Bingham Law）      |     1      |"
+  ]
+ },
+ "PS_CirInject_Width": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   PS_CirInject_Width    |      1       |      F       |     ≥0.0     | 孔隙渗流，液体能够进入的最小开度。（目前，仅在Seepage_Mode = 1 且 Liquid_Seepage_Law = 2中使用） |    1e-6    |"
+  ]
+ },
+ "Pore_Min_Width": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|     Pore_Min_Width      |      1       |      F       |     ≥0.0     | 最小孔隙开度，对应的是最小孔隙率，各个地层的开度根据孔隙率大小调整 |    1e-6    |"
+  ]
+ },
+ "If_Renew_Porosity": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|    If_Renew_Porosity    |      1       |      I       |     0、1     | 孔隙渗流计算时，是否在计算中更新单元的孔隙率，0-不更新，1-更新。 |     0      |"
+  ]
+ },
+ "If_Flow_Bound_Sat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|    If_Flow_Bound_Sat    |      1       |      I       |     0、1     | 孔隙渗流计算时，当为点源或面源时，是否将对应节点的饱和度设定为1。0-不设定，1-设定。 |     0      |"
+  ]
+ },
+ "Flow_Bound_Height_Limit": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "| Flow_Bound_Height_Limit |      1       |      F       |      /       | 边界面流量或点源流量时，最大水位高度限制。若不限制，相当于不停注水，如果排泄不畅，水压力会逐渐增大。                                >0，限制水位高度为设定值，根据水位高度、水密度及重力加速度计算流体压力，转为压力边界；                                             ≤0，不限制，始终为流量边界。 |    -1.0    |"
+  ]
+ },
+ "PoreSP_Bound_To_Solid": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|  PoreSP_Bound_To_Solid  |      1       |      I       |     0、1     | 当孔隙渗流的边界条件为压力边界且压力大于0，或为流量边界且流量不为0时，是否将边界处的孔隙压力施加至固体边界。0表示不施加，1表示施加。 |     0      |"
+  ]
+ },
+ "If_Contact_Transf_PP": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|  If_Contact_Transf_PP   |      1       |      I       |     0、1     | 含接触的离散网格进行孔隙渗流计算时，是否开启接触间传递孔隙压力开关。如果不开启，由于网格离散，同一位置采用不同的节点，压力场传递不过去。0-不开启，1-开启。 |     0      |",
+   "|                         |      2       |      F       |     >0.0     | 渗透系数放大因子（无量纲量，传递渗流用交界面特征厚度与交界面两侧单元特征尺寸的比值），放大因子越大，压力传递就越快。 |    1.0     |"
+  ]
+ },
+ "If_Cal_AbsorbErosion": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|  If_Cal_AbsorbErosion   |      1       |      I       |     0、1     | 孔隙渗流计算时，是否考虑吸水效应或溶蚀效应。                 |     0      |",
+   "|                         |      2       |      I       |     1、2     | 模式选项。1-吸水效应，2-溶蚀效应。                           |     1      |",
+   "|                         |      3       |      F       |   0.0-1.0    | 最大吸水率/最大溶蚀率                                        |    0.0     |",
+   "|                         |      4       |      F       |     ≥0.0     | 特征时间（吸水或溶蚀达到63.2%对应的时间）                    |    0.0     |",
+   "|                         |      5       |      F       |     ≥0.0     | 残余模量比例（仅吸水模式起作用）。                           |    0.0     |",
+   "|                         |      6       |      F       |     ≥0.0     | 残余强度比例（仅吸水模式起作用）。                           |    0.0     |",
+   "|                         |      7       |      I       |      /       | 组号下限                                                     | -10000000  |",
+   "|                         |      8       |      I       |      /       | 组号上限                                                     |  10000000  |"
+  ]
+ },
+ "Config_FracSeepage": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   Config_FracSeepage    |      1       |      I       |     0、1     | 是否包含裂隙渗流开关，0-不包含，1-包含。                     |     0      |"
+  ]
+ },
+ "FracSeepage_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|     FracSeepage_Cal     |      1       |      I       |     0、1     | 是否开启裂隙渗流计算，0-不开启，1-开启。                     |     0      |"
+  ]
+ },
+ "FS_Solid_Interaction": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|  FS_Solid_Interaction   |      1       |      I       |     0、1     | 是否开启裂隙渗流与固体应力及破裂耦合计算的开关，0-不开启，1-开启。 |     0      |"
+  ]
+ },
+ "FS_PoreS_Interaction": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|  FS_PoreS_Interaction   |      1       |      I       |     0、1     | 是否开启裂隙渗流与孔隙渗流耦合计算的开关，0-不开启，1-开启。 |     0      |"
+  ]
+ },
+ "FS_MaxWid": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|        FS_MaxWid        |      1       |      F       |     >0.0     | 渗流计算时裂隙单元允许的最大裂隙开度。                       |    1e20    |"
+  ]
+ },
+ "FS_MinWid": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|        FS_MinWid        |      1       |      F       |     >0.0     | 渗流计算时裂隙单元允许的最小裂隙开度。                       |   1e-20    |"
+  ]
+ },
+ "FS_CirInject_Width": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   FS_CirInject_Width    |      1       |      F       |     ≥0.0     | 裂隙渗流，液体能够进入的最小开度。（目前，仅在浆液扩散模型中使用，Seepage_Mode = 4） |    0.0     |"
+  ]
+ },
+ "FS_Gas_Index": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|      FS_Gas_Index       |      1       |      F       |     >0.0     | 气体指数，裂隙渗流模型为气体渗流模型时起作用。如果为1，则为理想气体，如果为4/3，为绝热膨胀。 |    1.0     |"
+  ]
+ },
+ "FS_Cal_Incremental": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   FS_Cal_Incremental    |      1       |      I       |     0、1     | 裂隙渗流模型为液体渗流时，是否采用增量法计算液体压力及饱和度，0全量法，1-增量法。 |     1      |"
+  ]
+ },
+ "SeepElem_Kill_Disp": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|   SeepElem_Kill_Disp    |      1       |      F       |     >0.0     | 裂隙渗流时，当裂隙单元和与之对应的固体单元之间的位移超过了设定的值，杀死该裂隙单元（不参与裂隙渗流计算）。 |    1e20    |",
+   "|                         |      2       |      F       |      /       | 额定值。如果为动态压力边界，表示额定输入压力（单位：Pa）；如果为流速边界，表示额定流速（单位：m/s）；如果为流量边界，表示额定流量（单位：m<sup>3</sup>/s） |    0.0     |",
+   "|                         |      3       |      F       |      /       | 迭代增量值。如果为动态压力边界，表示迭代压力增量（单位：Pa）；如果为流速边界，表示迭代流速增量（单位：m/s）；如果为流量边界，表示迭代流量增量（单位：m<sup>3</sup>/s） |    0.0     |",
+   "|                         |      4       |      F       |      /       | 伺服值。如果为动态压力边界，表示伺服的流量（单位：m<sup>3</sup>/s）；如果为流速边界，表示伺服的压力（单位：Pa）；如果为流量边界，表示伺服的压力（单位：Pa） |    0.0     |",
+   "|                         |      5       |      F       |      /       | 警戒值。如果为动态压力边界，表示警戒流量（单位：m<sup>3</sup>/s）；如果为流速边界，表示警戒压力（单位：Pa）；如果为流量边界，表示警戒压力（单位：Pa）。达到警戒值后，输入的条件将设置为0。 |    0.0     |",
+   "|                         |      6       |      I       |      >0      | 伺服控制的数据统计间隔。                                     |    100     |"
+  ]
+ },
+ "FS_Frac_Start_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|    FS_Frac_Start_Cal    |      1       |      I       |     0、1     | 裂隙渗流与裂缝压力耦合时，是否仅当裂隙破裂后（或裂隙为预设裂隙时）方施加压力及更新裂隙开度（0-否，1-是）。如果为0，则任何状态都降裂隙渗流压力施加给固体，并更新裂隙开度。 |     0      |"
+  ]
+ },
+ "SimpleFSI": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-05.md",
+  "rows": [
+   "|        SimpleFSI        |      1       |      I       |     0、1     | 是否开启简单流固耦合计算开关，0-不开启，1-开启。如果开启，则对不存在接触的单元或接触面破裂的单元施加水压力，水压力的大小根据水位面坐标及水底面坐标计算获得。水位法向由水位面坐标与水底面坐标相剪获得。该命令只对执行了交界面切割生成的单元面起作用。 |     0      |",
+   "|                         |      2       |      F       |      /       | 水位面X坐标                                                  |    0.0     |",
+   "|                         |      3       |      F       |      /       | 水位面Y坐标                                                  |    0.0     |",
+   "|                         |      4       |      F       |      /       | 水位面Z坐标                                                  |    0.0     |",
+   "|                         |      5       |      F       |      /       | 水底面X坐标                                                  |    0.0     |",
+   "|                         |      6       |      F       |      /       | 水底面Y坐标                                                  |    0.0     |",
+   "|                         |      7       |      F       |      /       | 水底面Z坐标                                                  |    0.0     |"
+  ]
+ },
+ "Config_Heat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-06.md",
+  "rows": [
+   "| Config_Heat            | 1            | I            | 0、1         | 是否包含热传导计算模型，0-不包含，1-包含。                   | 0          |"
+  ]
+ },
+ "Heat_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-06.md",
+  "rows": [
+   "| Heat_Cal               | 1            | I            | 0、1         | 是否开启热传导计算，0-不开启，1-开启。                       | 0          |"
+  ]
+ },
+ "If_Contact_Transf_Heat": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-06.md",
+  "rows": [
+   "| If_Contact_Transf_Heat | 1            | I            | 0、1         | 含接触的离散网格进行热传导计算时，是否开启接触间传递热量的开关，0-不开启，1开启。如果不开启，由于网格离散，同一位置采用不同的节点，热量传递不过去。 | 0          |",
+   "|                        | 2            | F            | >0.0         | 热传导系数放大因子（类似于罚函数因子），一般为1-1000，放大因子越大，热量透过界面的用时越短。 | 10.0       |"
+  ]
+ },
+ "If_Cal_Bar": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| If_Cal_Bar             |      1       |      I       | 0、1         | 是否允许计算杆件，0-不允许，1-允许。                         | 0          |"
+  ]
+ },
+ "Bar_Couple_Type": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| Bar_Couple_Type        |      1       |      I       | 1、2、3      | 杆件与块体/颗粒的耦合方式，1-插值耦合；2-接触耦合；3-组号控制范围内接触耦合，组号控制范围外插值耦合。 | 1          |"
+  ]
+ },
+ "BlastPAttenRatio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| BlastPAttenRatio       |      1       |      F       | >0.0         | 杆件爆源模型\"BlastHole1\"时，设置爆炸压力衰减指数             | 1.25       |"
+  ]
+ },
+ "Ineterface_Coeff": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| Ineterface_Coeff       |      1       |      F       | >0.0         | 杆件爆源模型\"RadialUncoupling_BlastHole1\"或“RadialUncoupling_BlastHole2”时，设置炸药和空气间的界面厚度，用于计算炸药和空气间的界面位移。 | 0.001      |"
+  ]
+ },
+ "Atm_Pressure": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| Atm_Pressure           |      1       |      F       | >0.0         | 杆件爆源模型\"RadialUncoupling_BlastHole1\"或“RadialUncoupling_BlastHole2”时，设置空腔压力。 | 1.01e5     |"
+  ]
+ },
+ "If_Cal_Link": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| If_Cal_Link            |      1       |      I       | 0、1         | 是否计算Link单元，0-不计算，1-计算。                         | 1          |"
+  ]
+ },
+ "Bar_Kill_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| Bar_Kill_Option        |      1       |      I       | 0、1         | 是否开启根据塑性应变挖空杆件的操作，0-不开启，1开启。仅对cable及bolt起作用。 | 0          |",
+   "|                        |      2       |      F       | ≥0.0         | 拉伸塑性应变                                                 | 0.05       |",
+   "|                        |      3       |      F       | ≥0.0         | 压缩（弯剪）塑性应变                                         | 0.05       |"
+  ]
+ },
+ "BB_Contact_CharL_Ratio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| BB_Contact_CharL_Ratio |      1       |      F       | >0.0         | 块体与杆件接触耦合时的块体特征尺寸系数。计算时采用将块体等效成球的方法，球心为单元体心，半径为单元最大尺寸的一半。通过调整该尺寸系数，可以调整块体与颗粒的接触设置 | 1.0        |"
+  ]
+ },
+ "BB_Contact_Stiff_Ratio": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| BB_Contact_Stiff_Ratio |      1       |      F       | >0.0         | 块体（颗粒）与杆件接触耦合时，接触刚度因子。接触计算时，接触刚度通过块体（颗粒）模量及特征尺寸计算获得，调整该接触刚度因子，可以实现更刚或更柔的接触。 | 1.0        |"
+  ]
+ },
+ "BB_Contact_GroupLU": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-07.md",
+  "rows": [
+   "| BB_Contact_GroupLU     |      1       |      I       | >0           | 当Bar_Couple_Type为3时起作用，块体或颗粒的组号下限。（当块体或颗粒的组号位于组号下限与上限之间，接触耦合，其他组号为插值耦合） | -1         |",
+   "|                        |      2       |      I       | >0           | 当Bar_Couple_Type为3时起作用，块体或颗粒的组号上限。（当块体或颗粒的组号位于组号下限与上限之间，接触耦合，其他组号为插值耦合） | -1         |"
+  ]
+ },
+ "If_Cal_Particle": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|            If_Cal_Particle            |      1       |      I       |     0、1     | 是否允许计算颗粒，0-不允许，1-允许。                         |     1      |"
+  ]
+ },
+ "Particle_Cal_Type": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|           Particle_Cal_Type           |      1       |      I       |  1、2、3、4  | 颗粒计算的类别。1-传统颗粒流；2-PCMM颗粒；3-带阻力的飞行颗粒（不进行接触更新计算）；4-MPM颗粒。 |     1      |"
+  ]
+ },
+ "If_Particle_Cal_Rolling": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|        If_Particle_Cal_Rolling        |      1       |      I       |     0、1     | 是否计算颗粒的滚动。0-不计算，1-计算。如果为0，只计算滑动；如果为1，则滑动、滚动一起算，颗粒接触不仅传递力，还传递力矩。 |     1      |"
+  ]
+ },
+ "If_Particle_Cal_Torsion_Spring": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|    If_Particle_Cal_Torsion_Spring     |      1       |      I       |     0、1     | 颗粒接触之间是否计算转角弹簧。0-不计算，1-计算。如果为1，则两个颗粒间不仅有平动弹簧约束，还有转角弹簧约束。一旦接触键断裂，该转角弹簧自动消失。 |     1      |"
+  ]
+ },
+ "If_Particle_Consider_Rolling_Friction": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "| If_Particle_Consider_Rolling_Friction |      1       |      I       |     0、1     | 颗粒滚动计算时，是否计算滚动摩擦。0-步计算，1-计算。         |     0      |",
+   "|                                       |      2       |      F       |     >0.0     | 滚动摩擦系数(m)                                              |    0.0     |"
+  ]
+ },
+ "If_Particle_NForce_Incremental": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|    If_Particle_NForce_Incremental     |      1       |      I       |     0、1     | 颗粒法向力的计算是否采用增量方式。0-不采用，1-采用。如果想模拟嵌入颗粒的膨胀过程，需要将该标记量设定为0。 |     1      |"
+  ]
+ },
+ "Particle_Renew_Interval": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|        Particle_Renew_Interval        |      1       |      I       |      >0      | 利用子空间进行颗粒接触搜索时，子空间更新的时步间隔。         |     10     |"
+  ]
+ },
+ "If_PPContact_Stiff_From_Continuum": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|   If_PPContact_Stiff_From_Continuum   |      1       |      I       |     0、1     | 颗粒与颗粒之间的接触刚度，是否根据等效连续介质的方法获得。0-不是，1-是。如果为0，则接触键的刚度为两侧颗粒自身特征刚度的平均值；如果为1，则根据宏观应变能等效的原理，计算颗粒接触刚度。该设定仅在初始接触状态（颗粒接触键未断裂）下起作用。 |     1      |"
+  ]
+ },
+ "If_PPContact_Stiff_From_Elem": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|     If_PPContact_Stiff_From_Elem      |      1       |      I       |     0、1     | 初始颗粒接触，其刚度是否从有限元单元中继承。0-不继承，1-继承。模型中需要同时存在有限元及颗粒，且有限元节点与颗粒的ID号一致。 |     0      |"
+  ]
+ },
+ "BlkPar_ContForce_Trans_Mode": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|      BlkPar_ContForce_Trans_Mode      |      1       |      I       |   1、2、3    | 块体与颗粒接触耦合时的耦合方式，1-双向耦合，块体与颗粒接触后相互传力；2-块体传力给颗粒，颗粒不传力给块体；3-颗粒传力给块体，块体不传力给颗粒。 |     1      |"
+  ]
+ },
+ "If_Search_PBContact_Adavance": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|     If_Search_PBContact_Adavance      |      1       |      I       |     0、1     | 颗粒与块体单元间的接触搜索是否采用高级模式。0-不采用，1-采用。如果为0，则仅进行点面检测（颗粒为点，单元的边界面为面）；如果为1，则不仅进行点面检测，还进行点点、点线的检测。 |     1      |"
+  ]
+ },
+ "PP_Contact_Stiff_AmpFactor": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|      PP_Contact_Stiff_AmpFactor       |      1       |      F       |     >0.0     | 颗粒与颗粒间刚度增强因子                                     |    1.0     |"
+  ]
+ },
+ "PF_Contact_Stiff_AmpFactor": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|      PF_Contact_Stiff_AmpFactor       |      1       |      F       |     >0.0     | 颗粒与块体、刚性面间刚度增强因子                             |    1.0     |"
+  ]
+ },
+ "Particle_Out_Kill": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|           Particle_Out_Kill           |      1       |      I       |   0、1、2    | 颗粒超出或进入某一坐标区域是否删除颗粒并统计颗粒质量以便后续自动停止计算。0-不执行该命令，1-删除颗粒（不让其参与计算）并允许执行自动停止计算判断（Particle_Out_Stop_Cal），2-不删除颗粒但允许执行自动停止计算。 |     0      |",
+   "|                                       |      2       |      F       |    无限制    | X方向的下限值。                                              |   -100.0   |",
+   "|                                       |      3       |      F       |    无限制    | X方向的上限值。                                              |   100.0    |",
+   "|                                       |      4       |      F       |    无限制    | Y方向的下限值。                                              |   -100.0   |",
+   "|                                       |      5       |      F       |    无限制    | Y方向的上限值。                                              |   100.0    |",
+   "|                                       |      6       |      F       |    无限制    | Z方向的下限值。                                              |   -100.0   |",
+   "|                                       |      7       |      F       |    无限制    | Z方向的上限值。                                              |   100.0    |",
+   "|                                       |      8       |      I       |     0、1     | 区域选项。0-超过区域删除，1-进入区域删除                     |     0      |"
+  ]
+ },
+ "Particle_Out_Stop_Cal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|         Particle_Out_Stop_Cal         |      1       |      I       |     0、1     | 设某些组号的颗粒进入设定区域且质量达到设定值，是否立即停止本阶段的计算。0-不执行该命令，1-执行该命令。该命令必须依附于命令Particle_Out_Kill，且Particle_Out_Kill的第一个分量必须为1或2。 |     0      |",
+   "|                                       |      2       |      I       |      >0      | 执行质量统计的组号下限                                       |     0      |",
+   "|                                       |      3       |      I       |      >0      | 执行质量统计的组号上限                                       |     0      |",
+   "|                                       |      4       |      F       |     >0.0     | 临界质量（即退出本次求解的质量）                             |    0.0     |"
+  ]
+ },
+ "PCMM_Elem_Tol": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|             PCMM_Elem_Tol             |      1       |      F       |      >0      | PCMM颗粒创建单元或删除单元的容差。                           |    1e-3    |"
+  ]
+ },
+ "If_Allow_Block_To_Particles": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|      If_Allow_Block_To_Particles      |      1       |      I       |     0、1     | 是否允许在计算过程中，单元根据塑性应变转化为颗粒，0-不允许，1-允许。 |     0      |",
+   "|                                       |      2       |      I       |      >0      | 一个单元转化为颗粒的数量，如果为1，则产生1个颗粒，颗粒体心位于单元中心；如果大于1，则随机产生设定数量的颗粒。 |     1      |"
+  ]
+ },
+ "If_B_To_P_Use_Input_Stiff": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|       If_B_To_P_Use_Input_Stiff       |      1       |      I       |     0、1     | 从单元变成颗粒时，颗粒的接触刚度是否使用独立的输入值。0-不使用，1-使用。如为0，则根据单元的弹性模量及泊松比计算法向刚度及切向刚度；如为1，则使用输入的值。 |     0      |",
+   "|                                       |      2       |      F       |     >0.0     | 法向刚度值（N/m）                                            |    5e10    |",
+   "|                                       |      3       |      F       |     >0.0     | 切向刚度值（N/m）                                            |    5e10    |"
+  ]
+ },
+ "PP_FracEnergy": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|             PP_FracEnergy             |      1       |      F       |     ≥0.0     | 拉伸断裂能（Pa.m），颗粒与颗粒接触模型为\"Damage\"时起作用     |   110.0    |",
+   "|                                       |              |      F       |     ≥0.0     | 剪切断裂能（Pa.m），颗粒与颗粒接触模型为\"Damage\"时起作用     |   1100.0   |"
+  ]
+ },
+ "If_Cal_FEM_DEM_Evolvement": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|       If_Cal_FEM_DEM_Evolvement       |      1       |      I       |     0、1     | 是否计算基于共享节点的有限元与颗粒的耦合转化。0-不计算，1-计算。模型中需要同时存在有限元及颗粒，且有限元节点与颗粒的ID号一致。 |     0      |"
+  ]
+ },
+ "Par_PoreSp_Couple_Option": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|       Par_PoreSp_Couple_Option        |      1       |      I       |   0、1、2    | 颗粒与孔隙渗流耦合的模式，0-关闭开关，1-渗流给颗粒施加拖曳力（颗粒比渗流单元尺度小），2-渗流给颗粒施加不同方向的压力（颗粒与渗流单元共节点） |     0      |",
+   "|                                       |      2       |      F       |     >0.0     | 渗透率计算系a, K = a * D^2 * n，D为特征孔隙尺寸，n为孔隙率   |    1.0     |",
+   "|                                       |      3       |      F       |     >0.0     | 动力粘度（Pa.s）                                             |    1e-3    |",
+   "|                                       |      4       |      F       |     >0.0     | 最大渗透系数（m<sup>2</sup> / (Pa*s)）。计算中渗透系数会实时调整，当渗透系数小于最小值，令其等于最小值。 |    1e-2    |",
+   "|                                       |      5       |      F       |     >0.0     | 最小孔隙率。计算中孔隙率会实时调整，当前孔隙率小于最小孔隙率，令其等于最小孔隙率。 |    1e-6    |",
+   "|                                       |      6       |      F       |     >0.0     | 当Par_PoreSp_Couple_Option为1时，该项指拖曳力系数（流体动压乘以该系数），当模式2时，该项不起作用，但必须要写。 |    1.0     |",
+   "|                                       |      7       |      I       |      /       | 组号下限，当Par_PoreSp_Couple_Option为1时起作用；当模式2时，该项不起作用，但必须要写。 |     1      |",
+   "|                                       |      8       |      I       |      /       | 组号上限，当Par_PoreSp_Couple_Option为1时起作用；当模式2时，该项不起作用，但必须要写。 |     1      |"
+  ]
+ },
+ "FlyPar_Target_Tol": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|           FlyPar_Target_Tol           |      1       |      F       |     ≥0.0     | 飞行颗粒与目标（环向靶、刚性面等）的接触搜索容差（单位：m）。 |    0.2     |"
+  ]
+ },
+ "MPM_Cal_Mode": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|             MPM_Cal_Mode              |      1       |      I       |     1、2     | 1-简单有限体积法（单点积分）；2-常规FEM。                    |     1      |"
+  ]
+ },
+ "MPM_Fluid_Tension": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|           MPM_Fluid_Tension           |      1       |      F       |     ≥0.0     | 当MPM的模型为Fluid时，设置其能承受的最大拉应力。             |    1e3     |"
+  ]
+ },
+ "Arti_Visc_Damp": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-08.md",
+  "rows": [
+   "|            Arti_Visc_Damp             |      1       |      I       |     0、1     | 是否打开人工阻尼开关，0-不打开、1-打开                       |     0      |",
+   "|                                       |      2       |      F       |     ≥0.0     | 人工阻尼系数C0                                               |    0.0     |",
+   "|                                       |      3       |      F       |     ≥0.0     | 人工阻尼系数C1                                               |    0.0     |"
+  ]
+ },
+ "SK_IfCal": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_IfCal              | 1            | I            | 0、1         | 是否开启冲击波计算                                           | 1          |"
+  ]
+ },
+ "SK_GasModel": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_GasModel           | 1            | I            | 1、2         | 空气冲击波计算模型，1-常规冲击波计算，2-可燃气体燃爆计算     | 1          |"
+  ]
+ },
+ "SK_Gama": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_Gama               | 1            | F            | > 1.0        | 空气冲击波的绝热指数（比热比）                               | 4.0 / 3.0  |"
+  ]
+ },
+ "SK_GamaMode": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_GamaMode           | 1            | I            | 1、2、3      | 空气绝热指数模型，1-常绝热指数（SK_Gama），2-根据朗道模型计算（skwave.SetGama(<>)）；3-根据输入P-Gama列表计算（skwave.SetGama(<>)）。 | 1          |"
+  ]
+ },
+ "SK_IfSolidCouple": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_IfSolidCouple      | 1            | I            | 0、1         | 是否开启与固体的耦合计算                                     | 1          |"
+  ]
+ },
+ "SK_IfRenewSolid": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_IfRenewSolid       | 1            | I            | 0、1         | 是否更新固体的空间位置，重新寻找固体区域及流体区域           | 0          |"
+  ]
+ },
+ "SK_SolidRenewInterval": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_SolidRenewInterval | 1            | I            | > 0          | 固体位置更新时步                                             | 100        |"
+  ]
+ },
+ "SK_BkGrdDens": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_BkGrdDens          | 1            | F            | ≥0.0         | 背景密度（当固体区域被流体区域所代替时使用）                 | 1.03       |"
+  ]
+ },
+ "SK_BkGrdPres": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_BkGrdPres          | 1            | F            | ≥0.0         | 背景压力（当固体区域被流体区域所代替时使用）                 | 1.01e5     |"
+  ]
+ },
+ "SK_ActT": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_ActT               | 1            | F            | > 0          | 化学反应起始温度（单位：开尔文）                             | 502        |"
+  ]
+ },
+ "SK_HeatQ": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_HeatQ              | 1            | F            | > 0          | 单位质量的气体反应放热（单位：J/kg）                         | 0.5196e6   |"
+  ]
+ },
+ "SK_MolMass": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-09.md",
+  "rows": [
+   "| SK_MolMass            | 1            | F            | > 0          | 气体的摩尔质量（单位：g/mol）                                | 36.0       |"
+  ]
+ },
+ "If_Rep_Mat_When_Rest": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| If_Rep_Mat_When_Rest | 1            | I            | 0、1         | Restore文件时，是否将当前单元的参数及接触面的参数替换为*.sav中的参数，0-不替换，1-替换。 | 1            |"
+  ]
+ },
+ "If_Local_Apply": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| If_Local_Apply       | 1            | I            | 0、1         | 是否开启局部坐标系施加面力开关，0-不开启，1-开启。如果为0，单元静态面力及动态面力施加时，仅能施加法向面力。如果为1，则可在两个切向上施加面力。局部坐标系的第一个切向为本命令输入的切向，第二个切向由法向叉乘第一个切向获得。 | 0            |",
+   "|                      | 2            | F            | /            | 第一个切向单位矢量的X分量。                                  | 0.0          |",
+   "|                      | 3            | F            | /            | 第一个切向单位矢量的Y分量。                                  | 0.0          |",
+   "|                      | 4            | F            | /            | 第一个切向单位矢量的Z分量。                                  | 1.0          |"
+  ]
+ },
+ "If_Rota_Fix_Vel": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| If_Rota_Fix_Vel      | 1            | I            | 0、1         | 通过命令blkdyn.ApplyRotateCon设置块体刚性转动时，是否固定块体内所有单元的速度。0-不固定速度，仅初始化速度；1-固定速度。 | 1            |"
+  ]
+ },
+ "XYZ_Range": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| XYZ_Range            | 1            | F            | /            | 设置控坐标范围，X方向的下限值。                              | -1e20        |",
+   "|                      | 2            | F            | /            | X方向的上限值。                                              | 1e20         |",
+   "|                      | 3            | F            | /            | Y方向的下限值。                                              | -1e20        |",
+   "|                      | 4            | F            | /            | Y方向的上限值。                                              | 1e20         |",
+   "|                      | 5            | F            | /            | Z方向的下限值。                                              | -1e20        |",
+   "|                      | 6            | F            | /            | Z方向的上限值。                                              | 1e20         |"
+  ]
+ },
+ "Bounding_Box": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| Bounding_Box         | 1            | I            | 0、1         | 是否开启根据块体、颗粒、杆件、刚性面的坐标自动计算控制边界，在控制边界以内设置子空间的Cell，进行接触搜索。0-不开启，1-开启。 | 1            |",
+   "|                      | 2            | F            | ≥0.0         | 控制边界外拓倍数，真正的控制边界 = 模型节点最值边界 + 模型边界对角线距离 × 外拓倍数 | 5.0          |"
+  ]
+ },
+ "If_Use_Indi_Deto_Vel": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| If_Use_Indi_Deto_Vel | 1            | I            | 0、1         | 当单元采用朗道及JWL点火爆炸模型时，是否采用独立爆速，0-不采用，1-采用。如果为0，则采用通过命令blkdyn.DefLandauSource设置的爆速计算单元起爆时间；如果为1，则采用本命令设置的爆速计算单元起爆时间。 | 0            |",
+   "|                      | 2            | F            | >0.0         | 独立爆速值。                                                 | 5000         |"
+  ]
+ },
+ "If_Allow_UDF_Kernel": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| If_Allow_UDF_Kernel  | 1            | I            | 0、1         | 是否允许用户自定义的核心函数在每一个迭代步中运行。0-不允许，1-允许。 | 0            |"
+  ]
+ },
+ "Config_Crack_Show": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| Config_Crack_Show    | 1            | I            | 0、1         | **Python 版不能用（473 实测报“没有Config_Crack_Show这样的Set变量”），只在 Genvi 图形界面版有效。** 是否包含破裂裂缝显示，0-不包含，1-包含。如果包含，则以黑线段方式显示裂缝，同时可通过Crack_Color设置裂隙颜色。 | 二维-1三维-0 |"
+  ]
+ },
+ "Crack_Color": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-10.md",
+  "rows": [
+   "| Crack_Color          | 1            | I            | 0-8          | 裂隙颜色，0-不显式裂缝，1 -黑色，2-白色，3-红，4-绿，5-蓝，6-黄，7-青，8-品红。 | 1            |"
+  ]
+ },
+ "Total_Block_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Block_Num     | 单元总数     |"
+  ]
+ },
+ "Total_Node_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Node_Num      | 节点总数     |"
+  ]
+ },
+ "Max_Block_Length": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Max_Block_Length    | 最大单元尺寸 |"
+  ]
+ },
+ "Min_Block_Length": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Min_Block_Length    | 最小单元尺寸 |"
+  ]
+ },
+ "Total_Spring_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Spring_Num    | 半弹簧总数   |"
+  ]
+ },
+ "Total_Bar_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Bar_Num       | 杆件总数     |"
+  ]
+ },
+ "Total_FS_ElemNum": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_FS_ElemNum    | 裂隙单元总数 |"
+  ]
+ },
+ "Total_FS_NodeNum": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_FS_NodeNum    | 裂隙节点总数 |"
+  ]
+ },
+ "Total_RigidFace_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_RigidFace_Num | 刚性面总数   |"
+  ]
+ },
+ "Total_Particle_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Particle_Num  | 颗粒总数     |"
+  ]
+ },
+ "Total_Link_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_Link_Num      | 连接杆总数   |"
+  ]
+ },
+ "Total_TranFace_Num": {
+  "source": "references/api/api-global-variables/api-global-variables-Section-11.md",
+  "rows": [
+   "| Total_TranFace_Num  | 耦合面总数   |"
+  ]
+ }
+}

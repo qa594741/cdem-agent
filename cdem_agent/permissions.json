@@ -1,0 +1,22 @@
+{
+  "说明": "权限规则。每条规则：tool（工具名，* 表示全部）、when（条件名，见 permissions.py 的 CONDITIONS）、effect（allow / ask / deny）、reason（问用户时显示的理由）。多条规则命中时取最严：deny > ask > allow；一条都没命中按工具的风险等级走 RISK_DEFAULT。",
+  "risk_default": {"read": "allow", "state": "allow", "write_local": "allow", "run_local": "allow", "network": "ask", "outside": "ask"},
+  "rules": [
+    {"tool": "write_file", "when": "overwrite_user_file", "effect": "ask",
+     "reason": "要覆盖你提供的文件"},
+    {"tool": "write_file", "when": "overwrite_other_file", "effect": "ask",
+     "reason": "要覆盖工作目录里一个不是 Agent 自己写的文件"},
+    {"tool": "write_file", "when": "script_uses_outside_path", "effect": "ask",
+     "reason": "脚本里用到了任务目录以外的绝对路径，运行时可能读写目录外的文件"},
+    {"tool": "write_file", "when": "path_in_name", "effect": "deny",
+     "reason": "只能写在任务目录里，name 只填文件名，不要带路径"},
+    {"tool": "edit_file", "when": "overwrite_user_file", "effect": "ask",
+     "reason": "要修改你提供的文件"},
+    {"tool": "edit_file", "when": "overwrite_other_file", "effect": "ask",
+     "reason": "要修改工作目录里一个不是 Agent 自己写的文件"},
+    {"tool": "edit_file", "when": "script_uses_outside_path", "effect": "ask",
+     "reason": "改动里用到了任务目录以外的绝对路径，运行时可能读写目录外的文件"},
+    {"tool": "edit_file", "when": "path_in_name", "effect": "deny",
+     "reason": "只能改任务目录里的文件，name 只填文件名，不要带路径"}
+  ]
+}

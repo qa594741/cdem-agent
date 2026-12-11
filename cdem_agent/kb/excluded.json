@@ -1,0 +1,62 @@
+[
+ {
+  "cls": "imeshing",
+  "method": "exportAnsysBlkdyn",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "exportGenvi",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "exportPDyna",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importAbaqus",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importAnsys",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importFlac3d",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importGid",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importGmsh",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importMidas",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importPDyna",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importPatran",
+  "reason": "已知有问题，暂不使用"
+ },
+ {
+  "cls": "imeshing",
+  "method": "importStl",
+  "reason": "已知有问题，暂不使用"
+ }
+]

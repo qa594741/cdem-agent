@@ -1,0 +1,2198 @@
+[
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "TotalVertex",
+  "row": "1 | TotalVertex | 单元顶点数 | 1 | 输出结果含义：如三角形单元的顶点数为3 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "TotalFace",
+  "row": "2 | TotalFace | 单元总面数 | 1 | 输出结果含义：如四面体单元的面数为4 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Model",
+  "row": "3 | Model | 单元模型 | 1 | 输出结果含义：0为空模型；1为线弹性模型；2为Drucker-Prager模型；3为理想弹塑性Mohr-Coulomb 模型；4为理想弹塑性Mohr-Coulomb 应变软化模型；5为Bugers粘弹塑性模型；6为流体弹塑性模型；7为遍布节理模型；8为横观各向同性模型；9为朗道爆源模型；10为JWL 爆源模型；11-应变率软化的MC模型；12-空气绝热膨胀模型；13-横观各向同性节理模型；14-HJC模型；15-JH2模型；16-TCK模型；17-KUS模型；18-Young模型、19-MR模型、21-SatRock模型。1024-自定义本构模型。具体模型描述见表2.4。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Group",
+  "row": "4 | Group | 单元组号 | 1 | 单元组号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Nshape",
+  "row": "5 | Nshape | 单元类型 | 1 | 输出结果含义：3为三角形，4为四边形，5为四面体；6为金字塔，7为三棱柱，8为六面体。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "State",
+  "row": "6 | State | 单元破坏状态 | 1 | 输出结果含义：0-未破坏，1-当前拉坏，2-当前剪坏，4-过去拉坏，8-过去剪坏。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "TotalSubElement",
+  "row": "7 | TotalSubElement | 子单元数 | 1 | 输出结果含义：三角形、四面体的子单元数1，四边形及金字塔的子单元数为4，三棱柱的子单元数为6，六面体的子单元数为10。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "FailureIter",
+  "row": "8 | FailureIter | 单元破坏的时间步 | 1 | 单元破坏的时间步 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "IfUsed",
+  "row": "9 | IfUsed | 单元是否使用 | 1 | 输出结果含义：0为单元不参与计算；1为单元参与计算。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "IfStiffWallElement",
+  "row": "10 | IfStiffWallElement | 单元是否刚性墙设置 | 1 | 输出结果含义：0为单元不是刚墙模型；1为单元是刚墙模型。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "TransIsoMatNo",
+  "row": "11 | TransIsoMatNo | 横观各向同性模型材料号 | 1 | 横观各向同性模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "CreepMatNo",
+  "row": "12 | CreepMatNo | 蠕变模型材料号 | 1 | 蠕变模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "JCMatNo",
+  "row": "13 | JCMatNo | JohnCook模型材料号 | 1 | JohnCook模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "MGMatNo",
+  "row": "14 | MGMatNo | MieGrueisen模型材料号 | 1 | MieGrueisen模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "JWLMatNo",
+  "row": "15 | JWLMatNo | JWL爆源模型材料号 | 1 | JWL爆源模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "LandauMatNo",
+  "row": "16 | LandauMatNo | 朗道爆源模型材料号 | 1 | 朗道爆源模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "UJMatNo",
+  "row": "17 | UJMatNo | 遍布节理模型材料号 | 1 | 遍布节理模型的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "JH2MatNo",
+  "row": "18 | JH2MatNo | JH2模型材料号 | 1 | JH2模型材的全局材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "TCKUSMatNo",
+  "row": "19 | TCKUSMatNo | TCK及KUS模型材料号 | 1 | TCK及KUS模型材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "HJCMatNo",
+  "row": "20 | HJCMatNo | HJC模型材料号 | 1 | HJC模型材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "MR9PMatNo",
+  "row": "21 | MR9PMatNo | 9参数MR模型材料号 | 1 | 9参数MR模型材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "UJFailType",
+  "row": "22 | UJFailType | 遍布节理破坏类型 | N | ID=1-N，第*i*条节理的破坏类型，0-不破坏，1-拉坏，2-剪坏。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "IfFreeFieldElement",
+  "row": "23 | IfFreeFieldElement | 是否为自由场单元 | 1 | 输出结果含义：0-普通单元；1-自由场单元 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Volume0",
+  "row": "24 | Volume0 | 单元初始体积 | 1 | 单元初始体积 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Volume",
+  "row": "25 | Volume | 单元当前体积 | 1 | 单元体积 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "NodeID",
+  "row": "26 | NodeID | 单元节点序号 | N | 单元第*i*个节点的全局节点序号（N为单元总节点数）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Centroid",
+  "row": "27 | Centroid | 单元体心坐标 | 3 | ID=1 为x坐标；ID=2 为y坐标；ID=3 为z坐标。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Strain",
+  "row": "28 | Strain | 单元应变分量 | 6 | ID=1 为X方向正应变；ID=2 为Y方向正应变；ID=3 为Z方向正应变；ID=4 为XY方向剪应变；ID=5 为YZ方向剪应变；ID=6 为XZ方向剪应变 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Stress",
+  "row": "29 | Stress | 单元应力分量 | 6 | ID=1 为X方向正应力；ID=2 为Y方向正应力；ID=3 为Z方向正应力；ID=4 为XY方向剪应力；ID=5 为YZ方向剪应力；ID=6 为XZ方向剪应力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "DeltStrain",
+  "row": "30 | DeltStrain | 单元应变增量 | 6 | ID=1 为X方向正应变增量；ID=2 为Y方向正应变增量；ID=3 为Z方向正应变增量；ID=4 为XY方向剪应变增量；ID=5 为YZ方向剪应变增量；ID=6 为XZ方向剪应变增量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "PlasticStrain",
+  "row": "31 | PlasticStrain | 单元塑性应变分量 | 6 | ID=1 为X方向塑性正应变；ID=2 为Y方向塑性正应变；ID=3 为Z方向塑性正应变；ID=4 为XY方向塑性剪应变；ID=5 为YZ方向塑性剪应变；ID=6 为XZ方向塑性剪应变 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "PrincipalStress",
+  "row": "32 | PrincipalStress | 主应力分量 | 3 | ID=1 为最小主应力；ID=2 为中间主应力；ID=3 为最大主应力 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "PrincipalStrain",
+  "row": "33 | PrincipalStrain | 主应变分量 | 3 | ID=1 为最小主应变；ID=2 为中间主应变；ID=3 为最大主应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "PrinStressDir",
+  "row": "34 | PrinStressDir | 主应力方向分量 | 9 | ID=1-3，最小主应力方向；ID=4-6，中间主应力方向；ID=7-9，最大主应力方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "PrinStrainDir",
+  "row": "35 | PrinStrainDir | 主应变方向分量 | 9 | ID=1-3，最小主应变方向；ID=4-6，中间主应变方向；ID=7-9，最大主应变方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "AverageNormalStress",
+  "row": "36 | AverageNormalStress | 平均法向应力 | 1 | 平均正应力 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "AverageShearStress",
+  "row": "37 | AverageShearStress | 平均切向应力 | 1 | 平均剪应力（即Mises应力） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "BulkPlasticStrain",
+  "row": "38 | BulkPlasticStrain | 塑性体积应变 | 1 | 塑性体积应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "ShearPlasticStrain",
+  "row": "39 | ShearPlasticStrain | 塑性剪切应变 | 1 | 塑性剪切应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Para",
+  "row": "40 | Para | 单元内置参量 | 6 | ID=1-6，不同本构的内置参量，不同的模型代表不同的含义 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "UserDefElementValue",
+  "row": "41 | UserDefElementValue | 用户自定义本构模型参数 | 6 | ID=1-6，用户自定义单元参数。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Young",
+  "row": "42 | Young | 弹性模量 | 1 | 弹性模量（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Poisson",
+  "row": "43 | Poisson | 泊松比 | 1 | 泊松比 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Density",
+  "row": "44 | Density | 密度 | 1 | 密度（单位：kg/m<sup>3</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Cohesion0",
+  "row": "45 | Cohesion0 | 初始内聚力 | 1 | 初始内聚力（单位：Pa） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Cohesion",
+  "row": "46 | Cohesion | 当前内聚力 | 1 | 当前内聚力（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "FrictionAngle0",
+  "row": "47 | FrictionAngle0 | 初始内摩擦角 | 1 | 初始内摩擦角（单位：度） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "FrictionAngle",
+  "row": "48 | FrictionAngle | 当前内摩擦角 | 1 | 当前内摩擦角（单位：度） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "DilationAngle0",
+  "row": "49 | DilationAngle0 | 初始剪胀角 | 1 | 初始剪胀角（单位：度） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "DilationAngle",
+  "row": "50 | DilationAngle | 当前剪胀角 | 1 | 当前剪胀角（单位：度） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Tension0",
+  "row": "51 | Tension0 | 初始抗拉强度 | 1 | 初始抗拉强度（单位：Pa） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Tension",
+  "row": "52 | Tension | 当前抗拉强度 | 1 | 当前抗拉强度（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Bulk0",
+  "row": "53 | Bulk0 | 初始体积模量 | 1 | 初始体积模量（单位：Pa） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Bulk",
+  "row": "54 | Bulk | 当前体积模量 | 1 | 当前体积模量（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Shear0",
+  "row": "55 | Shear0 | 初始剪切模量 | 1 | 初始剪切模量（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Shear",
+  "row": "56 | Shear | 当前剪切模量 | 1 | 当前剪切模量（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "RayleighDampRatioK",
+  "row": "57 | RayleighDampRatioK | 瑞利刚度阻尼系数 | 1 | 瑞利刚度阻尼系数 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "RayleighDampRatioM",
+  "row": "58 | RayleighDampRatioM | 瑞利质量阻尼系数 | 1 | 瑞利质量阻尼系数 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "KCoeff",
+  "row": "59 | KCoeff | 渗透系数 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向下的渗透系数（单位：m<sup>2</sup>/(Pa*s)） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Strength",
+  "row": "60 | Strength | 剪切强度 | 1 | 流体剪切强度（单位：Pa），主用于孔隙渗流中的宾汉流体模拟 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表2 可供设置及获取的单元变量",
+  "key": "Damage",
+  "row": "61 | Damage | 损伤因子 | 3 | ID=1，拉伸损伤因子；ID=2，剪切损伤因子；ID=3，联合损伤因子。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Coord0",
+  "row": "1 | Coord0 | 初始坐标 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的初始坐标值分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Coord",
+  "row": "2 | Coord | 当前坐标 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的当前坐标值分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Acceleration",
+  "row": "3 | Acceleration | 加速度（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的加速度值分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagAcc",
+  "row": "4 | MagAcc | 加速度合量（模） | 1 | 加速度合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Velocity",
+  "row": "5 | Velocity | 速度（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的速度值分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagVel",
+  "row": "6 | MagVel | 速度合量（模） | 1 | 速度合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "DeltDisp",
+  "row": "7 | DeltDisp | 位移增量（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的位移增量值分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Displace",
+  "row": "8 | Displace | 位移（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的位移值分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagDis",
+  "row": "9 | MagDis | 位移合量（模） | 1 | 位移合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "InternalForce",
+  "row": "10 | InternalForce | 节点内力（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的节点内力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagInternalForce",
+  "row": "11 | MagInternalForce | 节点内力合量（模） | 3 | 节点内力合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "InternalForceShow",
+  "row": "12 | InternalForceShow | 用户展示的节点内力（分量） | 3 | ID=1-3，全局坐标系下用户展示的X、Y、Z三个方向的节点内力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagInternalForceShow",
+  "row": "13 | MagInternalForceShow | 用户展示的节点内力合量（模） | 3 | 用户展示的节点内力合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "ResultantForce",
+  "row": "14 | ResultantForce | 节点合力（分量） | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向的节点合力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "MagResultantForce",
+  "row": "15 | MagResultantForce | 节点合力合量（模） | 1 | 节点合力合量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "IfApplyForce",
+  "row": "16 | IfApplyForce | 是否施加力边界条件 | 3 | ID=1-3，全局坐标系下是否施加X、Y、Z三个方向的外力，0-不施加，1-施加。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "AppliedForce",
+  "row": "17 | AppliedForce | 施加力边界条件 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向施加的外力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "GravityForce",
+  "row": "18 | GravityForce | 施加重力 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向施加的重力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "IfFixVel",
+  "row": "19 | IfFixVel | 是否施加速度边界条件 | 3 | ID=1-3，全局坐标系下是否固定X、Y、Z三个方向的速度，0-不固定，1-固定。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "FixedVel",
+  "row": "20 | FixedVel | 施加速度边界条件 | 3 | ID=1-3，全局坐标系下X、Y、Z三个方向固定的速度值分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PrincipalStress",
+  "row": "21 | PrincipalStress | 主应力 | 3 | ID=1 为最小主应力；ID=2 为中间主应力；ID=3 为最大主应力 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PrincipalStrain",
+  "row": "22 | PrincipalStrain | 主应变 | 3 | ID=1 为最小主应变，ID=2 为中间主应变，ID=3 为最大主应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PrinStressDir",
+  "row": "23 | PrinStressDir | 主应力方向分量 | 9 | ID=1-3，最小主应力方向；ID=4-6，中间主应力方向；ID=7-9，最大主应力方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PrinStrainDir",
+  "row": "24 | PrinStrainDir | 主应变方向分量 | 9 | ID=1-3，最小主应变方向；ID=4-6，中间主应变方向；ID=7-9，最大主应变方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Stress",
+  "row": "25 | Stress | 应力 | 6 | ID=1 为X方向正应力；ID=2 为Y方向正应力；ID=3 为Z方向正应力；ID=4 为XY方向剪应力；ID=5 为YZ方向剪应力；ID=6 为XZ方向剪应力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Strain",
+  "row": "26 | Strain | 应变 | 6 | ID=1 为X方向正应变；ID=2 为Y方向正应变；ID=3 为Z方向正应变；ID=4 为XY方向剪应变；ID=5 为YZ方向剪应变；ID=6 为XZ方向剪应变 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "DeltStrain",
+  "row": "27 | DeltStrain | 应变增量 | 6 | ID=1 为X方向正应变增量；ID=2 为Y方向正应变增量；ID=3 为Z方向正应变增量；ID=4 为XY方向剪应变增量；ID=5 为YZ方向剪应变增量；ID=6 为XZ方向剪应变增量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PlasticStrain",
+  "row": "28 | PlasticStrain | 塑性应力 | 6 | ID=1 为X方向塑性正应变；ID=2 为Y方向塑性正应变；ID=3 为Z方向塑性正应变；ID=4 为XY方向塑性剪应变；ID=5 为YZ方向塑性剪应变；ID=6 为XZ方向塑性剪应变 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Para",
+  "row": "29 | Para | 节点内置参量 | 6 | ID=1-6，不同本构的内置参量，不同的模型代表不同的含义，单元变量插值后存储于节点 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "UserDefNodeValue",
+  "row": "30 | UserDefNodeValue | 用户自定义参数值 | 6 | ID=1-6，用户自定义节点参数。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Mass",
+  "row": "31 | Mass | 节点真实质量 | 1 | 节点质量（单位：kg） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "VMass",
+  "row": "32 | VMass | 节点虚拟质量 | 1 | 节点虚拟质量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "LocalDamp",
+  "row": "33 | LocalDamp | 局部阻尼 | 1 | 局部阻尼 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "PoreP",
+  "row": "34 | PoreP | 孔隙压力 | 1 | 孔隙压力（单位：kg） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "NodeVolume",
+  "row": "35 | NodeVolume | 节点体积 | 1 | 节点体积 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "Temp0",
+  "row": "36 | Temp0 | 初始温度 | 1 | 初始温度（单位：℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "AverageNormalStress",
+  "row": "37 | AverageNormalStress | 平均法向应力 | 1 | 平均正应力 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "AverageShearStress",
+  "row": "38 | AverageShearStress | 平均切向应力 | 1 | 平均剪应力（即Mises应力） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "BulkPlasticStrain",
+  "row": "39 | BulkPlasticStrain | 塑性体应变 | 1 | 塑性体应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "ShearPlasticStrain",
+  "row": "40 | ShearPlasticStrain | 塑性剪应变 | 1 | 塑性剪应变 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "NeiElemSum",
+  "row": "41 | NeiElemSum | 总邻居单元数 | 1 | 与该节点相关的邻居单元的总和 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "NeiElemID",
+  "row": "42 | NeiElemID | 邻居单元的ID | N | ID= 1-N，每个分量的值为邻居单元的ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表3 可供设置及获取的节点变量",
+  "key": "LocalIDInNeiElem",
+  "row": "43 | LocalIDInNeiElem | 节点在邻居单元中的局部节点编号 | N | ID= 1-N，每个分量的值为该节点在邻居单元中的局部节点号（如邻居单元为四面体，则局部节点号的范围为1-4） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-blkdyn.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "SpringLocalDisp",
+  "row": "1 | SpringLocalDisp | 局部坐标系下位移 | 3 | ID=1-3，分别表示局部坐标系下半弹簧的切向位移1、切向位移2及法向位移。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "SpringGlobalForce",
+  "row": "2 | SpringGlobalForce | 全部坐标系下接触力 | 3 | ID=1-3，分别表示全局坐标系下X、Y、Z三个方向的接触力。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "SpringLocalForce",
+  "row": "3 | SpringLocalForce | 局部坐标系下接触力 | 3 | ID=1-3，分别表示局部坐标系下X、Y、Z三个方向的接触力。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "UserDefSpringValue",
+  "row": "4 | UserDefSpringValue | 用户自定义弹簧参数 | 6 | ID=1-6，用户自定义参数。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "WeightValue",
+  "row": "5 | WeightValue | 目标面权重 | N | ID=1-N，与半弹簧接触的目标面各节点的权重，N为目标面节点个数。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "FractureEnergy",
+  "row": "6 | FractureEnergy | 断裂能 | 2 | ID=1 为拉伸断裂能；ID=2 为剪切断裂能（单位：Pa.m）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "SsdmMat",
+  "row": "7 | SsdmMat | 应变强度分布模型参数 | 7 | ID=1 为随机模型；ID=2 为特征长度；ID=3 为最小拉应变；ID=4 为最大拉应变；ID=5 为最小剪应变；ID=6 为最大剪应变；ID=7 为韦伯分布m值；ID=8为韦伯分布n值；ID=9为拉伸完整度因子；ID=10为剪切完整度因子。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "IfUsed",
+  "row": "8 | IfUsed | 弹簧是否被使用 | 1 | 输出结果含义：0-弹簧未被使用； 1-弹簧被使用。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "IModel",
+  "row": "12 | IModel | 半弹簧本构模型 | 1 | 输出结果含义：1-线弹性模型，2-脆性断裂模型，3-理想弹塑性模型，4-应变软化模型5-应变强度分布模型，6-考虑应变率效应的脆断模型7-基于单元平均塑性应变的交界面断裂模型；8-断裂能模型；9-基于单元总应变的交界面断裂模型；10-独立破裂摩擦模型；11-速度状态摩擦模型；20-液压千斤顶模型；1024-自定义接触模型（具体见表2.10）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "InitialFailureType",
+  "row": "9 | InitialFailureType | 弹簧初始破坏类型 | 1 | 输出结果含义：0-弹性状态；1-弹簧拉破坏；2-弹簧剪破坏；3-弹簧拉剪破坏。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "FailureType",
+  "row": "10 | FailureType | 弹簧当前破坏类型 | 1 | 输出结果含义：0-弹性状态；1-弹簧拉破坏；2-弹簧剪破坏；3-弹簧拉剪破坏。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "InitialFailureIter",
+  "row": "11 | InitialFailureIter | 弹簧破坏时步 | 1 | 半弹簧破坏时步（弹簧受力一旦达到强度时的时步，可以未发生断裂，如软化模型）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "FractureIter",
+  "row": "13 | FractureIter | 弹簧断裂时步 | 1 | 半弹簧真正发生断裂的时步（强度为0）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "IfHaveContact",
+  "row": "14 | IfHaveContact | 弹簧是否发生接触 | 1 | 输出结果含义：0-弹簧未接触； 1-弹簧接触。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "MotherBlockID",
+  "row": "15 | MotherBlockID | 弹簧母块体序号 | 1 | 半弹簧母块体全局序号。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "MotherFaceID",
+  "row": "16 | MotherFaceID | 弹簧母面序号 | 1 | 半弹簧母面局部序号。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "TargetBlockID",
+  "row": "17 | TargetBlockID | 弹簧目标块体序号 | 1 | 半弹簧目标块体全局序号（如果不存在，输出值为-1）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "TargetFaceID",
+  "row": "18 | TargetFaceID | 弹簧目标面序号 | 1 | 半弹簧目标面局部序号（如果不存在，输出值为-1）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "MotherNodeID",
+  "row": "19 | MotherNodeID | 弹簧母节点序号 | 1 | 半弹簧母节点对应的全局节点序号。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "TotalCommonSpring",
+  "row": "20 | TotalCommonSpring | 同源弹簧数目 | 1 | 具有相同顶点的同源半弹簧数目。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "SemiContactArea",
+  "row": "21 | SemiContactArea | 半弹簧接触面积 | 1 | 半弹簧接触面积（为面内节点所占面积的一半）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Kn",
+  "row": "22 | Kn | 弹簧法向刚度 | 1 | 半弹簧单位面积法向刚度（单位：Pa/m）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Kt",
+  "row": "23 | Kt | 弹簧切向刚度 | 1 | 半弹簧单位面积切向刚度（单位：Pa/m）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "FrictionAngle",
+  "row": "24 | FrictionAngle | 内摩擦角 | 1 | 内摩擦角（单位：度）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Cohesion0",
+  "row": "25 | Cohesion0 | 初始内聚力 | 1 | 初始内聚力（单位：Pa）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Cohesion",
+  "row": "26 | Cohesion | 当前内聚力 | 1 | 当前内聚力（单位：Pa）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Tension0",
+  "row": "27 | Tension0 | 初始抗拉强度 | 1 | 初始抗拉强度（单位：Pa）。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Tension",
+  "row": "28 | Tension | 当前抗拉强度 | 1 | 当前抗拉强度（单位：Pa）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "Damage",
+  "row": "29 | Damage | 损伤因子 | 3 | ID=1-3，1为拉伸损伤因子，2为剪切损伤因子，3为联合损伤因子 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "HydroSupportParamNo",
+  "row": "30 | HydroSupportParamNo | 液压支架模型材料号 | 1 | 全局液压支架模型材料ID号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表4 可供设置及获取的半弹簧变量",
+  "key": "PreIFaceFlag",
+  "row": "31 | PreIFaceFlag | 预设接触面标记 | 1 | 只能为0或者1。如果为0，则不预先显示该接触面（默认黑色线段形式显示），当接触面破裂才显示破裂面；如果为1，一开始便显示。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "TotalNodeInFace",
+  "row": "1 | TotalNodeInFace | 面内总节点数N | 1 | 面内总节点数N",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "FaceCenter",
+  "row": "2 | FaceCenter | 面心坐标 | 3 | ID=1-3，分别表示X、Y、Z三个方向的面心坐标分量。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "IfNoReflection",
+  "row": "3 | IfNoReflection | 是否进行无反射设置 | 1 | 输出值含义：0-不进行设置，1-进行设置。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "GlobalNodeID",
+  "row": "4 | GlobalNodeID | 节点全局序号 | N | ID=1-N，某单元面上各节点对应的节点全局序号（从1开始）。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "LocalNodeID",
+  "row": "5 | LocalNodeID | 单元内节点局部编号 | N | ID=1-N，某单元面上各节点对应的节点在单元内的局部序号（从1开始）。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "SpringID",
+  "row": "6 | SpringID | 半弹簧序号 | N | ID=1-N，某单元面上各节点对应的半弹簧全局序号（若不存在，为-1）。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "LocalCoordSystem",
+  "row": "7 | LocalCoordSystem | 局部坐标系下坐标 | 9 | ID=1-3，局部坐标系X轴的方向矢量；ID=4-6，局部坐标系Y轴的方向矢量；ID=7-9，局部坐标系Z轴的方向矢量。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "FaceArea",
+  "row": "8 | FaceArea | 某单元面的面积 | 1 | 某单元面的面积（二维时为线段的长度）",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "IfContactFace",
+  "row": "9 | IfContactFace | 是否为接触面 | 1 | 输出值含义：0-不是接触面，1-是接触面。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "NeighborBlockID",
+  "row": "10 | NeighborBlockID | 邻居块体序号 | 1 | 邻居块体的全局序号，如果为-1，表示不存在邻居块体（该面为自由面或接触面）。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表5 可供获取的单元面变量",
+  "key": "NeighborFace",
+  "row": "11 | NeighborFace | 邻居面序号 | 1 | 邻居块体对应的面的序号，如果为-1，表示不存在邻居块体（该面为自由面或接触面）。",
+  "source": "references/api/api-appendix-full/api-appendix-tables-contact.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "Temp",
+  "row": "1 | Temp | 当前温度（单位：℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "Temp0",
+  "row": "2 | Temp0 | 初始温度（单位：℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "IfFixTemp",
+  "row": "3 | IfFixTemp | 是否固定初始温度（0-不固定初始温度；1-固定初始温度） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "HeatTransC",
+  "row": "4 | HeatTransC | 热传导系数（单位：W/m/℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "SpeciHeat",
+  "row": "5 | SpeciHeat | 比热容（单位：J/kg/℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "BulkExpC",
+  "row": "6 | BulkExpC | 体膨胀系数（单位：1/℃） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "Density",
+  "row": "7 | Density | 固体的密度（单位：kg/m<sup>3</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "HXVel",
+  "row": "8 | HXVel | X方向热流速（单位：W/m<sup>2</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "HYVel",
+  "row": "9 | HYVel | Y方向热流速（单位：W/m<sup>2</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "HZVel",
+  "row": "10 | HZVel | Z方向热流速（单位：W/m<sup>2</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "HMagVel",
+  "row": "11 | HMagVel | 热流速合量（单位：W/m<sup>2</sup>） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "FluxBound",
+  "row": "12 | FluxBound | 边界流量（单位：W/m<sup>2</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "SourceBound",
+  "row": "13 | SourceBound | 点源边界（单位：W/m<sup>3</sup>） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表8 可供设置及获取的热传导节点变量",
+  "key": "Discharge",
+  "row": "14 | Discharge | 不平衡热流量（单位：W） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-heat.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Centroid0",
+  "row": "1 | Centroid0 | 初始坐标 | 3 | 颗粒体心初始坐标（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Centroid",
+  "row": "2 | Centroid | 当前坐标 | 3 | 颗粒体心当前坐标（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Rad",
+  "row": "3 | Rad | 半径 | 1 | 颗粒半径（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Type",
+  "row": "4 | Type | 颗粒类型 | 1 | 颗粒维度（Type=1表示二维颗粒，Type=2表示三维颗粒） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Kn",
+  "row": "5 | Kn | 法向刚度 | 1 | 特征法向刚度（单位：N/m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Kt",
+  "row": "6 | Kt | 切向刚度 | 1 | 特征切向刚度（单位：N/m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Density",
+  "row": "7 | Density | 密度 | 1 | 密度（单位：kg/m3） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Young",
+  "row": "8 | Young | 弹性模量 | 1 | 弹性模量（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Poisson",
+  "row": "9 | Poisson | 泊松比 | 1 | 泊松比 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Cohesion",
+  "row": "10 | Cohesion | 粘聚力 | 1 | 粘聚力（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Tension",
+  "row": "11 | Tension | 抗拉强度 | 1 | 抗拉强度（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "FrictionAngle",
+  "row": "12 | FrictionAngle | 摩擦角 | 1 | 摩擦角（单位：度） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "LocalDamp",
+  "row": "13 | LocalDamp | 局部阻尼系数 | 1 | 局部阻尼系数（静态或准静态计算一般取0.8） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "ViscDamp",
+  "row": "14 | ViscDamp | 粘性阻尼临界阻尼比 | 1 | 接触碰撞粘性阻尼对应的临界阻尼比 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Mass",
+  "row": "15 | Mass | 真实质量 | 1 | 真实质量（单位：kg） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "VMass",
+  "row": "16 | VMass | 虚拟质量 | 1 | 虚拟质量（静态、或准静态计算时使用） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Model",
+  "row": "17 | Model | 本构模型号 | 1 | 0-空模型、1-线弹性模型、2-脆断MC模型、3-理想弹塑性MC模型、4-应变软化MC模型、5-基于断裂能的损伤断裂模型、6-Hertz模型、1024-用户自定义模型 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Group",
+  "row": "18 | Group | 组号 | 1 | 颗粒所属的组号，大于等于1的自然数 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "ShapeFactor",
+  "row": "19 | ShapeFactor | 形状因子 | 1 | 颗粒形状因子 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "ShapeType",
+  "row": "20 | ShapeType | 颗粒类型号 | 1 | 用于颗粒飞行计算，1为球体、2为立方体、3为圆柱体、4为棱形体 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "WindwardArea",
+  "row": "21 | WindwardArea | 颗粒迎风面积 | 1 | 主要用于颗粒飞行计算，用于计算阻力系数 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Acceleration",
+  "row": "22 | Acceleration | 加速度 | 3 | ID=1-3，分别表示3个方向加速度（单位：m/s2） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Velocity",
+  "row": "23 | Velocity | 速度 | 3 | ID=1-3，分别表示3个方向速度（单位：m/s） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Displace",
+  "row": "24 | Displace | 位移 | 3 | ID=1-3，分别表示3个方向位移（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "DeltDisp",
+  "row": "25 | DeltDisp | 位移增量 | 3 | ID=1-3，分别表示3个方向位移增量（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "RotaDisp",
+  "row": "26 | RotaDisp | 转角 | 3 | ID=1-3，分别表示3个方向转角（单位：rad） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "RotaVel",
+  "row": "27 | RotaVel | 转速 | 3 | ID=1-3，分别表示3个方向角速度（单位：rad/s） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "IfFixVel",
+  "row": "28 | IfFixVel | 是否固定速度 | 3 | ID=1-3，分别表示3个方向的质心速度是否固定（0-不固定、1固定） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "FixedVel",
+  "row": "29 | FixedVel | 固定的速度值 | 3 | ID=1-3，分别表示3个方向质心速度固定的具体值（单位：m/s） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "IfFixRotaVel",
+  "row": "30 | IfFixRotaVel | 是否固定角速度 | 3 | ID=1-3，分别表示3个方向的转动速度是否固定（0-不固定、1固定） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "FixedRotaVel",
+  "row": "31 | FixedRotaVel | 固定角速度的具体值 | 3 | ID=1-3，分别表示3个方向转动速度固定的具体值（单位：rad/s） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Gravity",
+  "row": "32 | Gravity | 颗粒重力 | 3 | ID=1-3，分别表示3个方向施加的重力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "AppliedForce",
+  "row": "33 | AppliedForce | 施加的节点力 | 3 | ID=1-3，分别表示3个方向施加的外力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "AppliedMoment",
+  "row": "34 | AppliedMoment | 施加的节点力矩 | 3 | ID=1-3，分别表示3个方向施加的外力矩（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "InternalForce",
+  "row": "35 | InternalForce | 颗粒内力 | 3 | ID=1-3，分别表示3个方向颗粒受到的接触力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "InternalForceShow",
+  "row": "36 | InternalForceShow | 颗粒内力（用于展示） | 3 | ID=1-3，分别表示3个方向颗粒受到的接触力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Moment",
+  "row": "37 | Moment | 转矩 | 3 | ID=1-3，分别表示3个方向的转矩（单位：N.m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "MomentShow",
+  "row": "38 | MomentShow | 转矩（用于展示） | 3 | ID=1-3，分别表示3个方向的转矩（单位：N.m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "In_J",
+  "row": "39 | In_J | 转动惯量 | 1 | 颗粒转动惯量（单位：kg.m2） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "In_I",
+  "row": "40 | In_I | 惯性矩 | 1 | 惯性矩（单位：m4） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "IfNoReflection",
+  "row": "41 | IfNoReflection | 是否无反射边界 | 1 | 颗粒是否为无反射边界上的颗粒，0-不是，1-是 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "PPContactSum",
+  "row": "42 | PPContactSum | 颗粒颗粒接触总数 | 1 | 颗粒与颗粒的接触总数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "PFContactSum",
+  "row": "43 | PFContactSum | 颗粒刚性面接触总数 | 1 | 颗粒与刚性面的接触总数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "PBContactSum",
+  "row": "44 | PBContactSum | 颗粒块体接触总数 | 1 | 颗粒与块体的接触总数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "PBNContactSum",
+  "row": "45 | PBNContactSum | 颗粒与块体节点接触总数 | 1 | 颗粒与块体节点的接触总数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "PBEContactSum",
+  "row": "46 | PBEContactSum | 颗粒与块体棱接触总数 | 1 | 颗粒与块体棱的接触总数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "FailType",
+  "row": "47 | FailType | 破坏类型 | 1 | 颗粒破坏类型，0-不坏，1-破坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Stress",
+  "row": "48 | Stress | 应力分量 | 6 | ID=1-6， 6个应力，sxx、syy、szz、sxy、syz、szx（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表15 可供设置及获取的颗粒变量",
+  "key": "Strain",
+  "row": "49 | Strain | 应变分量 | 6 | ID=1-6，分别表示6个应变分量，soxx、soyy、sozz、soxy、soyz、sozx | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "GlobalForce",
+  "row": "1 | GlobalForce | 全局坐标系下接触力 | 3 | ID=1-3，全局坐标系下三个方向接触力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "LocalForce",
+  "row": "2 | LocalForce | 局部坐标系下接触力 | 3 | ID=1-3，局部坐标系下三个方向接触力（单位：N） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "NeighbourID",
+  "row": "3 | NeighbourID | 邻居颗粒ID号 | 1 | 邻居颗粒ID号（大于等于1的整数） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "LocalCoordSystem",
+  "row": "4 | LocalCoordSystem | 与邻居颗粒组成的局部坐标系 | 9 | ID=1-3，局部坐标系X轴方向；ID=4-6，局部坐标系Y轴方向；ID=7-9，局部坐标系Z轴方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "FailType",
+  "row": "5 | FailType | 破坏类型 | 1 | 颗粒接触破坏类型，0-不坏，1-拉坏，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "IfIniContact",
+  "row": "6 | IfIniContact | 是否为初始接触 | 1 | 颗粒与颗粒是否为初始接触，0-不是，1-是 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "IniOverlap",
+  "row": "7 | IniOverlap | 初始接触时的重叠量 | 1 | 颗粒与颗粒为初始接触时的叠合量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "RotaSpringFailType",
+  "row": "8 | RotaSpringFailType | 转角弹簧破坏类型 | 1 | 转角弹簧破坏类型，0-不坏，1-破坏 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "RotaSpringMoment",
+  "row": "9 | RotaSpringMoment | 转角弹簧力矩 | 3 | 转角弹簧力矩 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "GlobalDisp",
+  "row": "10 | GlobalDisp | 全局坐标系下位移 | 3 | ID=1-3，全局坐标系下三个方向位移（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "LocalDisp",
+  "row": "11 | LocalDisp | 局部坐标系下位移 | 3 | ID=1-3，局部坐标系下三个方向位移（单位：m） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "InitialFailureType",
+  "row": "12 | InitialFailureType | 初始破坏类型 | 1 | 颗粒接触键初始破坏类型，1-拉伸，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "InitialFailureIter",
+  "row": "13 | InitialFailureIter | 初始破坏时步 | 1 | 颗粒接触键初始破坏时步 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "Kn",
+  "row": "14 | Kn | 初始接触上的法向刚度 | 1 | 初始接触上的法向刚度（单位：N/m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "Kt",
+  "row": "15 | Kt | 初始接触上的切向刚度 | 1 | 初始接触上的切向刚度（单位：N/m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "Cohesion",
+  "row": "16 | Cohesion | 初始接触上的粘聚力 | 1 | 初始接触上的粘聚力（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "Tension",
+  "row": "17 | Tension | 初始接触上的抗拉强度 | 1 | 初始接触上的抗拉强度（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "FrictionAngle",
+  "row": "18 | FrictionAngle | 初始接触上的摩擦角 | 1 | 初始接触上的摩擦角（单位：度） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "DamageT",
+  "row": "19 | DamageT | 初始接触上的拉伸损伤因子 | 1 | 初始接触上的拉伸损伤因子 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "DamageS",
+  "row": "20 | DamageS | 初始接触上的剪切损伤因子 | 1 | 初始接触上的剪切损伤因子 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表16 可供设置及获取的颗粒与颗粒之间的接触变量",
+  "key": "DamageC",
+  "row": "21 | DamageC | 初始接触上的联合损伤因子 | 1 | 初始接触上的联合损伤因子 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "GlobalForce",
+  "row": "1 | GlobalForce | 全局坐标系下接触力 | 3 | ID=1-3，全局坐标系下三个方向接触力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "LocalForce",
+  "row": "2 | LocalForce | 局部坐标系下接触力 | 3 | ID=1-3，局部坐标系下三个方向接触力（单位：N） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "GlobalDisp",
+  "row": "3 | GlobalDisp | 全局坐标系下位移 | 3 | ID=1-3，全局坐标系下三个方向位移（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "LocalDisp",
+  "row": "4 | LocalDisp | 局部坐标系下位移 | 3 | ID=1-3，局部坐标系下三个方向位移（单位：m） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "NeighbourID",
+  "row": "5 | NeighbourID | 邻居刚性面ID号 | 1 | 邻居刚性面ID号（大于等于1的整数） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "LocalCoordSystem",
+  "row": "6 | LocalCoordSystem | 与邻居刚性面组成的局部坐标系 | 9 | ID=1-3，局部坐标系X轴方向；ID=4-6，局部坐标系Y轴方向；ID=7-9，局部坐标系Z轴方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "ContactType",
+  "row": "7 | ContactType | 颗粒与刚性面的接触类型 | 1 | 1-点面；2-点点；3-点棱 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "FailType",
+  "row": "8 | FailType | 破坏类型 | 1 | 颗粒与刚性面接触破坏类型，0-不坏，1-拉坏，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "IfIniContact",
+  "row": "9 | IfIniContact | 是否为初始接触 | 1 | 颗粒与刚性面是否为初始接触，0-不是，1-是 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "InitialFailureType",
+  "row": "10 | InitialFailureType | 初始破坏类型 | 1 | 颗粒与刚性面接触键初始破坏类型，1-拉伸，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "InitialFailureIter",
+  "row": "11 | InitialFailureIter | 初始破坏时步 | 1 | 颗粒与刚性面接触键初始破坏时步 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "WeightValue",
+  "row": "12 | WeightValue | 颗粒在刚性面中的权值 | 3 | 二维时，仅前两个数有作用；三维时，三个数全有作用 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表17 可供设置及获取的颗粒与刚性面之间的接触变量",
+  "key": "NodeLocalID",
+  "row": "13 | NodeLocalID | 插值节点对比的节点序号 | 2 | 二维时，两个节点号分别表示杆件的两个端点；三维时，前两个节点为两个相邻的端点，第三个点为质心。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "GlobalForce",
+  "row": "1 | GlobalForce | 全局坐标系下接触力 | 3 | ID=1-3，全局坐标系下三个方向接触力（单位：N） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "LocalForce",
+  "row": "2 | LocalForce | 局部坐标系下接触力 | 3 | ID=1-3，局部坐标系下三个方向接触力（单位：N） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "GlobalDisp",
+  "row": "3 | GlobalDisp | 全局坐标系下位移 | 3 | ID=1-3，全局坐标系下三个方向位移（单位：m） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "LocalDisp",
+  "row": "4 | LocalDisp | 局部坐标系下位移 | 3 | ID=1-3，局部坐标系下三个方向位移（单位：m） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "NeighbourID",
+  "row": "5 | NeighbourID | 邻居块体ID号 | 1 | 邻居块体ID号（大于等于1的整数） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "LocalCoordSystem",
+  "row": "6 | LocalCoordSystem | 与邻居块体面组成的局部坐标系 | 9 | ID=1-3，局部坐标系X轴方向；ID=4-6，局部坐标系Y轴方向；ID=7-9，局部坐标系Z轴方向 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "FailType",
+  "row": "7 | FailType | 破坏类型 | 1 | 颗粒与块体面接触破坏类型，0-不坏，1-拉坏，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "IfIniContact",
+  "row": "8 | IfIniContact | 是否为初始接触 | 1 | 颗粒与块体面是否为初始接触，0-不是，1-是 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "InitialFailureType",
+  "row": "9 | InitialFailureType | 初始破坏类型 | 1 | 颗粒与块体面接触键初始破坏类型，1-拉伸，2-剪坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "InitialFailureIter",
+  "row": "10 | InitialFailureIter | 初始破坏时步 | 1 | 颗粒与块体面接触键初始破坏时步 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表18 可供设置及获取的颗粒与块体之间的接触变量",
+  "key": "WeightValue",
+  "row": "11 | WeightValue | 颗粒在块体面中的权值 | N | ID=1-N，块体面上第i个节点的权重 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-particle.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Type",
+  "row": "1 | Type | 类型 | 1 | 类型号：1-线段，2-平面 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Group",
+  "row": "2 | Group | 组号 | 1 | 刚性面的组号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Model",
+  "row": "3 | Model | 计算模型 | 1 | 加载模型：0-空模型，1-实模型 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Centroid",
+  "row": "4 | Centroid | 刚性面体心 | 3 | ID=1-3，X、Y、Z三个方向的坐标。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Velocity",
+  "row": "5 | Velocity | 刚性面运动速度 | 3 | ID=1-3，X、Y、Z三个方向的速度。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "BeltVel",
+  "row": "6 | BeltVel | 传送带速度 | 3 | ID=1-3，X、Y、Z三个方向的全局速度。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "LocalCoordSystem",
+  "row": "7 | LocalCoordSystem | 局部坐标系 | 9 | ID=1-3，局部坐标系X方向3个分量ID=4-6，局部坐标系Y方向3个分量ID=7-9，局部坐标系Z方向3个分量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Kn",
+  "row": "8 | Kn | 法向接触刚度 | 1 | 法向接触刚度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Kt",
+  "row": "9 | Kt | 切向接触刚度 | 1 | 切向接触刚度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Cohesion",
+  "row": "10 | Cohesion | 内聚力 | 1 | 内聚力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Tension",
+  "row": "11 | Tension | 抗拉强度 | 1 | 抗拉强度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "FrictionAngle",
+  "row": "12 | FrictionAngle | 内摩擦角 | 1 | 内摩擦角 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "TotalVertex",
+  "row": "13 | TotalVertex | 总顶点数 | 1 | 总顶点数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "Area",
+  "row": "14 | Area | 长度或面积 | 1 | 二维情况下是长度，三维情况下是面积 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "PartId",
+  "row": "15 | PartId | Part的ID号 | 1 | 刚性面从属于的Part序号，从1开始 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表13可供设置及获取的刚性面变量",
+  "key": "UserDefElementValue",
+  "row": "16 | UserDefElementValue | 自定义单元变量 | 6 | 用户自定义的刚性面单元变量，可根据需用设置不同的用途。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-rdface.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Coord",
+  "row": "1 | Coord | 节点坐标 | 3 | 冲击波节点坐标（单位：m） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Pressure",
+  "row": "2 | Pressure | 冲击波压力 | 1 | 冲击波压力（单位：Pa） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Density",
+  "row": "3 | Density | 流体密度 | 1 | 气体密度（单位：kg/m3） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Velocity",
+  "row": "4 | Velocity | 流速 | 3 | 气体流速（单位：m/s） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "MagVel",
+  "row": "5 | MagVel | 流速合量 | 1 | 流速合量（单位：m/s） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Energy",
+  "row": "6 | Energy | 能量密度 | 1 | 能量密度（单位：J/m3） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Temp",
+  "row": "7 | Temp | 温度 | 1 | 温度（单位：K） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "GasType",
+  "row": "8 | GasType | 气体类型 | 1 | 气体类型（0-可燃气体，1-不可燃气体或已经燃烧完成的砌体，-1-固体） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Gama",
+  "row": "9 | Gama | 绝热指数 | 1 | 绝热指数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表19 可供设置及获取的冲击波节点信息",
+  "key": "Solid",
+  "row": "10 | Solid | 固体标记 | 1 | 固体标记（0-气体，1-固体） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-skwave.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "BarID",
+  "row": "1 | BarID | 杆件序号 | 1 | 杆件序号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "Model",
+  "row": "2 | Model | 杆件本构模型号 | 1 | 杆件本构模型号（输出结果含义：0为开挖模型、1为线弹性模量、2为破坏模型）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "Type",
+  "row": "3 | Type | 杆件类型号 | 1 | 杆件类型号（输出结果含义：1为bolt、2为cable、3为pile、4为BlastHole1、5为BlastHole2） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "TotalSeg",
+  "row": "4 | TotalSeg | 单根杆件的分段数（单元数） | 1 | 单根杆件的分段数（单元数） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "TotalNode",
+  "row": "5 | TotalNode | 单根杆件的节点数 | 1 | 单根杆件的节点数 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "FirstCoord",
+  "row": "6 | FirstCoord | 杆件起始点坐标 | 3 | ID=1-3，分别表示起始点X、Y、Z方向的坐标分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "LastCoord",
+  "row": "7 | LastCoord | 杆件终止点坐标 | 3 | ID=1-3，分别表示终止点X、Y、Z方向的坐标分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "LandauMatNo",
+  "row": "8 | LandauMatNo | 全局朗道爆源模型材料号 | 1 | 全局朗道爆源模型材料号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表9 可供获取的杆件变量",
+  "key": "Group",
+  "row": "9 | Group | 杆件的组号 | 1 | 大于等于1的整数 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Length",
+  "row": "1 | Length | 每个杆件单元的长度 | 1 | 每个杆件单元的长度 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "LocalDir",
+  "row": "2 | LocalDir | 局部坐标系 | 9 | ID=1-3，局部坐标系X轴方向矢量；ID=4-6，局部坐标系Y轴方向矢量；ID=7-9，局部坐标系Z轴方向矢量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Stiffness",
+  "row": "3 | Stiffness | 杆件单元刚度 | 3 | ID=1，切向刚度一；ID=2，切向刚度二；ID=3，法向刚度。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "SectionArea",
+  "row": "4 | SectionArea | 杆件单元截面积 | 1 | 杆件的单元截面积 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Density",
+  "row": "5 | Density | 杆件单元密度 | 1 | 杆件的密度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Young",
+  "row": "6 | Young | 杆件单元弹性模量 | 1 | 杆件的弹性模量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Poisson",
+  "row": "7 | Poisson | 杆件单元泊松比 | 1 | 杆件的泊松比 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Tension",
+  "row": "8 | Tension | 杆件单元抗拉强度 | 1 | 杆件的抗拉强度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Compression",
+  "row": "9 | Compression | 杆件单元抗压强度 | 1 | 杆件的抗压强度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "GrCohesion",
+  "row": "10 | GrCohesion | 杆件与围岩间注浆粘聚力 | 1 | 杆件与围岩间注浆粘聚力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "GrFrictionAngle",
+  "row": "11 | GrFrictionAngle | 杆件与围岩间注浆内摩擦角 | 1 | 杆件与围岩间注浆内摩擦角 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "GrStiffness",
+  "row": "12 | GrStiffness | 杆件与围岩间的接触刚度 | 1 | 杆件与围岩间的接触刚度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "LocalDamp",
+  "row": "13 | LocalDamp | 杆件单元局部阻尼 | 1 | 杆件的局部阻尼 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "StiffDamp",
+  "row": "14 | StiffDamp | 杆件单元刚度阻尼 | 1 | 杆件的刚度阻尼 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "MomIneArea",
+  "row": "15 | MomIneArea | 杆件单元的惯性矩 | 3 | 局部坐标系下的3个惯性矩分量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "MomIneRota",
+  "row": "16 | MomIneRota | 杆件单元的转动惯量 | 3 | 局部坐标系下的3个转动惯量分量（未乘质量） | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Width",
+  "row": "17 | Width | 杆件截面的长和宽 | 2 | ID=1，长度；ID=2，宽度。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "Mass",
+  "row": "18 | Mass | 杆件单元的质量 | 1 | 杆件的单元质量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "VMass",
+  "row": "19 | VMass | 杆件单元的虚拟质量 | 1 | 杆件的单元虚拟质量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "GlobalForce",
+  "row": "20 | GlobalForce | 杆件的全局坐标系下力 | 3 | ID=1 为X方向力；ID=2 为Y方向力；ID=3 为Z方向力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "LocalForce",
+  "row": "21 | LocalForce | 杆件的局部坐标系下力 | 3 | ID=1 切向力一；ID=2 切向力二；ID=3 法向力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "GlobalMoment",
+  "row": "22 | GlobalMoment | 杆件的全局坐标系下力矩 | 3 | ID=1 为X方向力矩；ID=2 为X方向位移力矩；ID=3 为X方向位移力矩 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "LocalMoment",
+  "row": "23 | LocalMoment | 杆件的局部坐标系下力矩 | 3 | ID=1 弯矩1；ID=2 弯矩2；ID=3 扭矩 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "FailType",
+  "row": "24 | FailType | 杆件的破坏类型 | 1 | 0为接触；1为拉破坏；2为压缩破坏，3为剪破坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表10 可供设置及获取的杆件单元变量",
+  "key": "PlasticStrain",
+  "row": "25 | PlasticStrain | 杆件单元的塑性应变 | 3 | ID=1 拉伸塑性应变；ID=2 压缩塑性应变；ID=3 剪切塑性应变 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Mass",
+  "row": "1 | Mass | 杆件的节点质量 | 1 | 杆件的节点质量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "VMass",
+  "row": "2 | VMass | 杆件的节点虚拟质量 | 1 | 杆件的节点虚拟质量 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Coord0",
+  "row": "3 | Coord0 | 杆件的节点初始坐标 | 3 | ID=1-3，分别表示X、Y、Z三个方向的坐标分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Coord",
+  "row": "4 | Coord | 杆件的节点当前坐标 | 3 | ID=1-3，分别表示X、Y、Z三个方向的坐标分量。 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Acceleration",
+  "row": "5 | Acceleration | 杆件的节点加速度 | 3 | ID=1-3，分别表示X、Y、Z三个方向的加速度分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Velocity",
+  "row": "6 | Velocity | 杆件的节点速度 | 3 | ID=1-3，分别表示X、Y、Z三个方向的速度分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "DeltDisp",
+  "row": "7 | DeltDisp | 杆件的节点位移增量 | 3 | ID=1-3，分别表示X、Y、Z三个方向节点位移增量分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "Displace",
+  "row": "8 | Displace | 杆件的节点位移 | 3 | ID=1-3，分别表示X、Y、Z三个方向节点位移分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "InternalForce",
+  "row": "9 | InternalForce | 杆件的节点内力 | 3 | ID=1-3，分别表示X、Y、Z三个方向节点内力分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "IfApplyForce",
+  "row": "10 | IfApplyForce | 杆件的节点是否施加外力 | 3 | ID=1-3，分别表示是否施加X、Y、Z三个方向的节点外力。0表示不施加，1表示施加。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "AppliedForce",
+  "row": "11 | AppliedForce | 杆件的节点施加外力 | 3 | ID=1-3，分别表示X、Y、Z三个方向施加的节点外力值。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "IfFixVel",
+  "row": "12 | IfFixVel | 杆件的节点是否施加速度边界条件 | 3 | ID=1-3，分别表示是否固定X、Y、Z三个方向的节点平动速度。0表示不固定，1表示固定。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "FixedVel",
+  "row": "13 | FixedVel | 杆件的节点施加速度边界值 | 3 | ID=1-3，分别表示X、Y、Z三个方向固定的节点速度值。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "RotaAcc",
+  "row": "14 | RotaAcc | 杆件的节点转动加速度 | 3 | ID=1-3，分别表示X、Y、Z三个方向的转动加速度分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "RotaVel",
+  "row": "15 | RotaVel | 杆件的节点转动速度 | 3 | ID=1-3，分别表示X、Y、Z三个方向的转动速度分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "DeltRotaDisp",
+  "row": "16 | DeltRotaDisp | 杆件的节点转动位移增量 | 3 | ID=1-3，分别表示X、Y、Z三个方向的转动位移增量分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "RotaDisp",
+  "row": "17 | RotaDisp | 杆件的节点转动位移 | 3 | ID=1-3，分别表示X、Y、Z三个方向的转动位移分量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "InternalMoment",
+  "row": "18 | InternalMoment | 杆件的节点的内力矩 | 3 | ID=1-3，分别表示X、Y、Z三个方向的内力矩。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "IfFixRotaVel",
+  "row": "19 | IfFixRotaVel | 杆件的节点是否施加转动速度边界条件 | 3 | ID=1-3，分别表示X、Y、Z三个方向是否固定转动速度。0表示不固定，1表示固定。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "FixedRotaVel",
+  "row": "20 | FixedRotaVel | 杆件的节点施加转动速度边界值 | 3 | ID=1-3，分别表示X、Y、Z三个方向固定的转动速度值。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "IfApplyMoment",
+  "row": "21 | IfApplyMoment | 杆件的节点是否施加力矩边界条件 | 3 | ID=1-3，分别表示是否施加X、Y、Z三个方向的节点外力矩。0表示不施加，1表示施加。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "AppliedMoment",
+  "row": "22 | AppliedMoment | 杆件的节点施加力矩边界值 | 3 | ID=1-3，分别表示X、Y、Z三个方向施加的节点外力矩值。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "GrLocalForce",
+  "row": "23 | GrLocalForce | 局部坐标系下杆件与围岩耦合的作用力 | 3 | ID=1-3，分别表示杆件局部坐标系下的X、Y、Z三个方向的杆件与围岩界面作用力。其中，X、Y方向的力为杆件与围岩的挤压力，Z方向的力为杆件与围岩耦合的剪切力。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "PreTension",
+  "row": "24 | PreTension | 施加于杆件上的预应力 | 1 | 施加于杆件上的预应力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "RelaElemID",
+  "row": "25 | RelaElemID | 与杆件节点关联的单元ID号 | 1 | 与杆件节点关联的单元ID号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "ElemRatio",
+  "row": "26 | ElemRatio | 杆件节点与单元作用的插值系数 | N（单元节点个数） | ID=1-N，单元第*i*个节点在杆件节点位置的插值系数。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表11 可供设置及获取的杆件节点变量",
+  "key": "GroutFailType",
+  "row": "27 | GroutFailType | 杆件与围岩界面的破坏类型 | 1 | 输出结果含义：0为不破坏，1表示破坏。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "SectionArea",
+  "row": "1 | SectionArea | 截面积 | 1 | 截面积 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Length",
+  "row": "2 | Length | 单元长度 | 1 | 单元长度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Group",
+  "row": "3 | Group | 单元组号 | 1 | 单元分组号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Model",
+  "row": "4 | Model | 单元本构模型 | 1 | 输出值：0-空模型，1-线弹性，2-拉伸脆断破坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Young",
+  "row": "5 | Young | 弹性模量 | 1 | 弹性模量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Shear",
+  "row": "6 | Shear | 剪切模量 | 1 | 剪切模量 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "Tension",
+  "row": "7 | Tension | 抗拉强度 | 1 | 抗拉强度 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "NodeID1",
+  "row": "8 | NodeID1 | 单元对应的节点号1（实体单元节点序号） | 1 | 单元起始节点号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "NodeID2",
+  "row": "9 | NodeID2 | 单元对应的节点号2（实体单元节点序号） | 1 | 单元终止节点号 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "FailType",
+  "row": "10 | FailType | 破坏类型 | 1 | 输出值：0为不坏，1为拉坏（拉坏后强度为0，脆断）。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "LinkForce",
+  "row": "11 | LinkForce | 杆件力 | 3（ID=1~3） | ID=1 为X方向力；ID=2 为Y方向力；ID=3 为Z方向力 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "LinkDisp",
+  "row": "12 | LinkDisp | 杆件位移 | 3（ID=1~3） | ID=1为X方向位移；ID=2为Y方向位移；ID=3为Z方向位移 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表12可供设置及获取的Link单元变量",
+  "key": "LocalDir",
+  "row": "13 | LocalDir | 局部坐标系 | 9 | ID=1、2、3：局部X坐标轴方向矢量；ID=4、5、6：局部Y坐标轴方向矢量；ID=7、8、9：局部Z坐标轴方向矢量。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "MBlockID",
+  "row": "1 | MBlockID | 母块体ID号 | 1 | 耦合面对应的母块体的ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "TBlockID",
+  "row": "2 | TBlockID | 目标块ID号 |  | 目标耦合块体对应的ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "MFaceID",
+  "row": "3 | MFaceID | 母面ID号 | 1 | 耦合面对应的母面的ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "MFaceNodeID",
+  "row": "4 | MFaceNodeID | 母面内局部点号 | 1 | 耦合面对应的母点的面内局部点ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "MElemNodeID",
+  "row": "5 | MElemNodeID | 母块体内局部点号 | 1 | 耦合面对应的母点的块体内局部点ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "MGlobNodeID",
+  "row": "6 | MGlobNodeID | 耦合面对应点的全局点号 | 1 | 耦合面对应的母点的全局节点ID号 | ×",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "Model",
+  "row": "7 | Model | 耦合面的本构ID号 | 1 | 耦合面本构模，0-空模型，1-线弹性模型，2-脆断模型，3-理想弹塑性模型，4-应变软化模型。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "Mat",
+  "row": "8 | Mat | 耦合面材料参数 | 8 | 耦合面材料参数，ID=1，单位面积法向刚度；ID=2，单位面积切向刚度；ID=3，内摩擦角；ID=4，当前粘聚力；ID=5，当前抗拉强度；ID=6，抗压强度；ID=7，初始粘聚力；ID=8，初始抗拉强度。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "GlobCopForce",
+  "row": "9 | GlobCopForce | 全局耦合力 | 3 | ID=1，全局X方向耦合力；ID=2，全局Y方向耦合力；ID=3，全局Z方向耦合力。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "LocalDeltDisp",
+  "row": "10 | LocalDeltDisp | 局部耦合位移 | 3 | ID=1，局部X方向耦合力；ID=2，局部Y方向耦合位移；ID=3，局部Z方向耦合位移。 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "BrokenType",
+  "row": "11 | BrokenType | 破坏类别 | 1 | 破坏类型，0-不坏；1-拉坏；2-剪坏；3-拉剪；4-压坏 | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ },
+ {
+  "table": "附表14可供设置及获取的耦合面变量",
+  "key": "Weight",
+  "row": "12 | Weight | 插值系数 | 8 | 若目标耦合块体包含N个节点，则前N个值表示各点的插值系数。目标块最多8个点（六面体） | √",
+  "source": "references/api/api-appendix-full/api-appendix-tables-support.md"
+ }
+]

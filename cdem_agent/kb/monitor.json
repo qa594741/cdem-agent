@@ -1,0 +1,430 @@
+{
+ "block": [
+  {
+   "name": "xacc, yacc, zacc, magacc",
+   "meaning": "X/Y/Z向加速度、合加速度"
+  },
+  {
+   "name": "xvel, yvel, zvel, magvel",
+   "meaning": "X/Y/Z向速度、合速度"
+  },
+  {
+   "name": "xdis, ydis, zdis, magdis",
+   "meaning": "X/Y/Z向位移、合位移"
+  },
+  {
+   "name": "xforce, yforce, zforce, magforce",
+   "meaning": "内力（变形力/接触力/水压力/动态施加的节点力等）"
+  },
+  {
+   "name": "ext_xforce, ext_yforce, ext_zforce, ext_magforce",
+   "meaning": "外力（包括重力及静态节点力、面力等）"
+  },
+  {
+   "name": "sxx, syy, szz, sxy, syz, szx",
+   "meaning": "6个应力分量"
+  },
+  {
+   "name": "principal_stress_max, _mid, _min",
+   "meaning": "最大主应力、中间主应力、最小主应力"
+  },
+  {
+   "name": "average_normal_stress, average_shear_stress",
+   "meaning": "平均正应力及平均剪应力（Mises应力）"
+  },
+  {
+   "name": "soxx, soyy, sozz, soxy, soyz, sozx",
+   "meaning": "6个应变分量"
+  },
+  {
+   "name": "principal_strain_max, _mid, _min",
+   "meaning": "最大主应变、中间主应变、最小主应变"
+  },
+  {
+   "name": "bulk_plastic_strain, shear_plastic_strain",
+   "meaning": "塑性体应变、塑性剪应变"
+  },
+  {
+   "name": "fpp, satruation, porosity, fdensity, discharge",
+   "meaning": "流体压力、饱和度、孔隙率、密度、不平衡流量"
+  },
+  {
+   "name": "fxvel, fyvel, fzvel, magfvel",
+   "meaning": "x方向流速、y方向流速、z方向流速、合流速"
+  },
+  {
+   "name": "temperature, heat_xvel, heat_yvel, heat_zvel, heat_magvel",
+   "meaning": "热传导计算中的温度、X方向热流速、Y方向热流速、Z方向热流速、热流速合量"
+  },
+  {
+   "name": "UDM_P1、UDM_P2、UDM_P3、UDM_P4、UDM_P5、UDM_P6",
+   "meaning": "用户自定义的块体信息（插值后存储于节点）"
+  },
+  {
+   "name": "General_P1、General_P2、General_P3、General_P4、General_P5、General_P6",
+   "meaning": "内置单元变量，不同的模型具有不同的意义（插值后存储与节点）"
+  }
+ ],
+ "block1": [
+  {
+   "name": "block1",
+   "meaning": "监测内容与 \"block\" 完全相同。区别在于位置参数：x=块体全局ID，y=块体内局部节点序号，z=占位符。主要用于接触面两侧坐标重合但分属不同块体的情形。"
+  }
+ ],
+ "spring": [
+  {
+   "name": "sp_ndis, sp_s1dis, sp_s2dis",
+   "meaning": "接触面法向位移、切向位移1、切向位移2"
+  },
+  {
+   "name": "sp_nstress, sp_s1stress, sp_s2stress",
+   "meaning": "接触面法向应力，切向应力1，切向应力2"
+  },
+  {
+   "name": "sp_tensileD, sp_shearD",
+   "meaning": "接触面拉伸损伤因子及剪切损伤因子"
+  },
+  {
+   "name": "sp_broken",
+   "meaning": "接触面破坏标记 (0-未坏，1-已坏)"
+  },
+  {
+   "name": "sp_crack",
+   "meaning": "接触面断裂标记 (0-未断，1-已断)"
+  },
+  {
+   "name": "sp_BrokenTypeNow, _Init",
+   "meaning": "当前/初始破裂类型 (0-无,1-拉,2-剪,3-拉剪)"
+  },
+  {
+   "name": "sp_BrokenTypeInit, _Init",
+   "meaning": "当前/初始破裂类型 (0-无,1-拉,2-剪,3-拉剪)"
+  },
+  {
+   "name": "sp_UDM_P1、sp_UDM_P2、sp_UDM_P3、sp_UDM_P4、sp_UDM_P5、sp_UDM_P6",
+   "meaning": "用户自定义接触面变量"
+  }
+ ],
+ "spring1": [
+  {
+   "name": "spring1",
+   "meaning": "监测内容与 \"spring\" 完全相同。区别在于位置参数：x=目标块体ID，y=块体局部面号，z=面内局部点号。"
+  }
+ ],
+ "fracsp": [
+  {
+   "name": "sc_xvel, sc_yvel, sc_zvel, sc_magvel",
+   "meaning": "裂隙节点X/Y/Z向流速、合流速"
+  },
+  {
+   "name": "sc_pp",
+   "meaning": "裂隙压力"
+  },
+  {
+   "name": "sc_satruation, sc_discharge",
+   "meaning": "节点饱和度、节点不平衡流量"
+  },
+  {
+   "name": "sc_width",
+   "meaning": "节点裂隙开度"
+  }
+ ],
+ "bar": [
+  {
+   "name": "a_xacc, a_yacc, a_zacc",
+   "meaning": "全局坐标系下加速度"
+  },
+  {
+   "name": "a_xvel, a_yvel, a_zvel",
+   "meaning": "全局坐标系下速度"
+  },
+  {
+   "name": "a_xdis, a_ydis, a_zdis",
+   "meaning": "全局坐标系下位移"
+  },
+  {
+   "name": "a_xforce, a_yforce, a_zforce",
+   "meaning": "全局坐标系下内力"
+  },
+  {
+   "name": "a_normal_force, a_shear_force1, a_shear_force2",
+   "meaning": "局部坐标系：法向力、切向力1、切向力2"
+  },
+  {
+   "name": "a_xrot, a_yrot, a_zrot",
+   "meaning": "全局坐标系下转角（Pile模式下有效）"
+  },
+  {
+   "name": "a_normal_moment, a_shear_moment1, a_shear_moment2",
+   "meaning": "局部坐标系：扭矩/弯矩（Pile模式下有效）"
+  }
+ ],
+ "particle": [
+  {
+   "name": "pa_xacc, pa_yacc, pa_zacc, pa_magacc",
+   "meaning": "颗粒X/Y/Z方向的加速度分量及合量"
+  },
+  {
+   "name": "pa_xvel, pa_yvel, pa_zvel, pa_magvel",
+   "meaning": "颗粒X/Y/Z方向的速度分量及合量"
+  },
+  {
+   "name": "pa_xdis, pa_ydis, pa_zdis, pa_magdis",
+   "meaning": "颗粒X/Y/Z方向的位移分量及合量"
+  },
+  {
+   "name": "pa_xforce, pa_yforce, pa_zforce, pa_magforce",
+   "meaning": "颗粒X/Y/Z方向的受力分量及合量"
+  },
+  {
+   "name": "pa_xrodis, pa_yrodis, pa_zrodis",
+   "meaning": "颗粒X/Y/Z方向的转角分量"
+  },
+  {
+   "name": "pa_xmoment, pa_ymoment, pa_zmoment",
+   "meaning": "颗粒X/Y/Z方向的转矩分量"
+  },
+  {
+   "name": "pa_sxx, pa_syy, pa_szz, pa_sxy, pa_syz, pa_szx",
+   "meaning": "颗粒6个应力分量"
+  },
+  {
+   "name": "pa_bulk_strain, pa_shear_strain",
+   "meaning": "颗粒体积应变、剪切应变"
+  }
+ ],
+ "rdface": [
+  {
+   "name": "rg_bxForce, rg_byForce, rg_bzForce",
+   "meaning": "刚性面与块体接触的 X/Y/Z 方向全局接触力"
+  },
+  {
+   "name": "rg_bmagForce",
+   "meaning": "刚性面与块体接触的全局接触合力"
+  },
+  {
+   "name": "rg_bxMoment, rg_byMoment, rg_bzMoment",
+   "meaning": "刚性面与块体接触的 X/Y/Z 方向全局力矩"
+  },
+  {
+   "name": "rg_bxLocalForce, rg_byLocalForce",
+   "meaning": "局部坐标系下切向力 (rg_bzLocalForce 为法向力)"
+  },
+  {
+   "name": "rg_bzLocalForce",
+   "meaning": "局部坐标系下法向力"
+  },
+  {
+   "name": "rg_bxLocalMoment, rg_byLocalMoment, rg_bzLocalMoment",
+   "meaning": "局部坐标系下力矩"
+  },
+  {
+   "name": "rg_pxForce, rg_pyForce, rg_pzForce",
+   "meaning": "刚性面与颗粒接触的 X/Y/Z 方向全局接触力"
+  },
+  {
+   "name": "rg_pmagForce",
+   "meaning": "刚性面与颗粒接触的全局接触合力"
+  },
+  {
+   "name": "rg_pxMoment, rg_pyMoment, rg_pzMoment",
+   "meaning": "刚性面与颗粒接触的 X/Y/Z 方向全局力矩"
+  },
+  {
+   "name": "rg_pzLocalForce",
+   "meaning": "局部坐标系下法向力"
+  },
+  {
+   "name": "rg_pxLocalMoment, rg_pyLocalMoment, rg_pzLocalMoment",
+   "meaning": "局部坐标系下力矩"
+  },
+  {
+   "name": "rg_xDis, rg_yDis, rg_zDis",
+   "meaning": "刚性面 X/Y/Z 方向全局平均位移"
+  },
+  {
+   "name": "rg_magDis",
+   "meaning": "刚性面全局合位移"
+  },
+  {
+   "name": "rg_xLocalDis, rg_yLocalDis, rg_zLocalDis",
+   "meaning": "刚性面局部坐标系下平均位移分量"
+  },
+  {
+   "name": "rg_xVel, rg_yVel, rg_zVel",
+   "meaning": "刚性面 X/Y/Z 方向全局平均速度"
+  },
+  {
+   "name": "rg_magVel",
+   "meaning": "刚性面全局合速度"
+  },
+  {
+   "name": "rg_xLocalVel, rg_yLocalVel, rg_zLocalVel",
+   "meaning": "刚性面局部坐标系下平均速度分量"
+  },
+  {
+   "name": "rg_NodeVelX, rg_NodeVelY, rg_NodeVelZ",
+   "meaning": "节点的 X/Y/Z 方向速度分量"
+  },
+  {
+   "name": "rg_NodeVelMag",
+   "meaning": "节点的合速度"
+  },
+  {
+   "name": "rg_NodeDisX, rg_NodeDisY, rg_NodeDisZ",
+   "meaning": "节点的 X/Y/Z 方向位移分量"
+  },
+  {
+   "name": "rg_NodeDisMag",
+   "meaning": "节点的合位移"
+  },
+  {
+   "name": "rg_PartAccX, rg_PartAccY, rg_PartAccZ",
+   "meaning": "Part 的 X/Y/Z 方向加速度分量"
+  },
+  {
+   "name": "rg_PartAccMag",
+   "meaning": "Part 的合加速度"
+  },
+  {
+   "name": "rg_PartVelX, rg_PartVelY, rg_PartVelZ",
+   "meaning": "Part 的 X/Y/Z 方向速度分量"
+  },
+  {
+   "name": "rg_PartVelMag",
+   "meaning": "Part 的合速度"
+  },
+  {
+   "name": "rg_PartDisX, rg_PartDisY, rg_PartDisZ",
+   "meaning": "Part 的 X/Y/Z 方向位移分量"
+  },
+  {
+   "name": "rg_PartDisMag",
+   "meaning": "Part 的合位移"
+  },
+  {
+   "name": "rg_PartRotaAccX, rg_PartRotaAccY, rg_PartRotaAccZ",
+   "meaning": "Part 的 X/Y/Z 方向转动加速度分量"
+  },
+  {
+   "name": "rg_PartRotaAccMag",
+   "meaning": "Part 的转动加速度合量"
+  },
+  {
+   "name": "rg_PartRotaVelX, rg_PartRotaVelY, rg_PartRotaVelZ",
+   "meaning": "Part 的 X/Y/Z 方向转动速度分量"
+  },
+  {
+   "name": "rg_PartRotaVelMag",
+   "meaning": "Part 的转动速度合量"
+  }
+ ],
+ "skwave": [
+  {
+   "name": "sw_pp",
+   "meaning": "流体压力"
+  },
+  {
+   "name": "sw_dens",
+   "meaning": "流体密度"
+  },
+  {
+   "name": "sw_xvel, sw_yvel, sw_zvel, sw_magvel",
+   "meaning": "X/Y/Z向流速、合流速"
+  },
+  {
+   "name": "sw_e",
+   "meaning": "能量密度"
+  },
+  {
+   "name": "sw_temp",
+   "meaning": "温度（单位：开尔文）"
+  },
+  {
+   "name": "sw_gastype",
+   "meaning": "气体类型（1:未燃, 0:惰性/已燃, -1:固体）"
+  },
+  {
+   "name": "sw_gama",
+   "meaning": "绝热指数"
+  },
+  {
+   "name": "sw_solid",
+   "meaning": "固体标记"
+  }
+ ],
+ "gvalue": [
+  {
+   "name": "gv_solid_unbal",
+   "meaning": "固体计算不平衡率"
+  },
+  {
+   "name": "gv_fluid_unbal",
+   "meaning": "流体计算不平衡率"
+  },
+  {
+   "name": "gv_anchor_unbal",
+   "meaning": "杆件计算不平衡率"
+  },
+  {
+   "name": "gv_ball_unbal",
+   "meaning": "颗粒计算不平衡率"
+  },
+  {
+   "name": "gv_spring_broken_ratio",
+   "meaning": "弹簧总破坏度"
+  },
+  {
+   "name": "gv_spring_crack_ratio",
+   "meaning": "弹簧总破裂度（强度归零）"
+  },
+  {
+   "name": "gv_spring_strong_damage_ratio",
+   "meaning": "强损伤区占比 (D≥0.9)"
+  },
+  {
+   "name": "gv_spring_weak_damage_ratio",
+   "meaning": "弱损伤区占比 (D≥0.1)"
+  },
+  {
+   "name": "gv_spring_equiv_crack_ratio",
+   "meaning": "等效破裂率（面积加权）"
+  },
+  {
+   "name": "gv_sbr_now",
+   "meaning": "当前破坏状态的弹簧占比"
+  },
+  {
+   "name": "gv_block_broken_ratio",
+   "meaning": "块体总破坏度"
+  },
+  {
+   "name": "gv_block_crack_ratio",
+   "meaning": "块体总破裂度"
+  },
+  {
+   "name": "gv_block_strong_damage_ratio",
+   "meaning": "强损伤区体积占比 (D≥0.9)"
+  },
+  {
+   "name": "gv_block_weak_damage_ratio",
+   "meaning": "弱损伤区体积占比 (D≥0.1)"
+  },
+  {
+   "name": "gv_block_equiv_crack_ratio",
+   "meaning": "等效破裂率（体积加权）"
+  },
+  {
+   "name": "gv_bbr_now, gv_block_equiv_frac_volume",
+   "meaning": "当前破坏块体占比、等效破裂体积"
+  },
+  {
+   "name": "gv_fluid_total_mass, gv_fluid_saturation_volume",
+   "meaning": "流体总质量、饱和单元总体积"
+  },
+  {
+   "name": "gv_fracsp_total_mass, gv_fracsp_eff_rad",
+   "meaning": "裂隙流总质量、等效半径"
+  }
+ ]
+}
